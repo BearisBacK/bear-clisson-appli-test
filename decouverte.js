@@ -7,7 +7,7 @@
  * - Stockage local : oursons attrapés (identifiant + date) et points de l'organisateur sur cet appareil.
  */
 (function(root){
-  const NEAR_M=40, LEAVE_M=70, MAX_ACCURACY_M=45, MAX_AGE_MS=15000, BEAR_M=15, POLL_MS=2000;
+  const NEAR_M=40, LEAVE_M=70, MAX_ACCURACY_M=45, MAX_AGE_MS=15000, BEAR_M=13, POLL_MS=2000;
   // Mode secours : si l'ours bogue, il se valide après 2 min à moins de 60 m.
   const DEGRADED_MS=120000, DEGRADED_NEAR_M=60; let stuck=null;
   // Mise en avant des commerces suspendue : seuls les lieux de patrimoine sont suivis (aucun repère commerce).

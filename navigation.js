@@ -311,7 +311,7 @@ function renderProgress(projection,point=projection.point){
  positionMarker(point,demoRunning||gpsReliable,course);camera(point,course,demoRunning?100:650);
 }
 // Pendant la balade : on ne montre que la portion à venir ; la boucle complète et le point d'arrivée sont masqués.
-const AHEAD_M=500, RETURN_M=500;
+const LAST_M=100, RETURN_M=500;
 let fullRoute=false, lastAlong=0;
 function guidanceOn(){return !!balade&&!demoRunning&&!!loopSession&&(departConfirmed||walked>0);}
 // Bouton « Voir tout le tracé » : bascule entre la portion à venir et la boucle complète.
@@ -322,18 +322,16 @@ function toggleFullRoute(){
  b.textContent=fullRoute?'Revenir à ma direction':'Voir tout le tracé';
  try{updateAhead(lastAlong);}catch{}
 }
-let routeClipped=false;
+// Bleu = ce qui reste à marcher (hors 100 derniers mètres), gris = parcouru (couche progress), rouge = 100 derniers mètres.
 function updateAhead(along){
  lastAlong=along;
- if(!mapReady||!map.getLayer('ahead-bright'))return;
+ if(!mapReady||!map.getLayer('last-bright'))return;
  const on=guidanceOn();
  const showFull=!on||fullRoute;
- // Pendant la balade : tout le tracé reste en bleu, sauf les 500 derniers mètres avant l'arrivée (pas de confusion au départ).
- const clip=on&&!fullRoute;
- if(clip!==routeClipped){
-  routeClipped=clip;
-  map.getSource('route')?.setData(line(clip?trailBetween(0,Math.max(0,totalMeters-AHEAD_M)):active.points));
- }
+ const toBlue=Math.max(0,totalMeters-LAST_M);
+ const from=on&&!fullRoute?Math.max(0,Math.min(toBlue,along)):0;
+ const blue=from<toBlue?trailBetween(from,toBlue):[atDistance(toBlue).point,atDistance(toBlue).point];
+ map.getSource('route')?.setData(line(blue));
  for(const id of ['route-halo','route-bright'])map.setLayoutProperty(id,'visibility','visible');
  map.setLayoutProperty('return-line','visibility',showFull?'visible':'none');
  for(const id of ['ahead-halo','ahead-bright'])map.setLayoutProperty(id,'visibility','none');
@@ -469,6 +467,8 @@ function updateGpsDisplay(lat,lon,accuracy,timestamp=Date.now()){
  lastSampleTime=timestamp;clearTimeout(freshnessTimer);
  freshnessTimer=setTimeout(()=>{if(gpsRunning){$('signal').textContent='GPS sans mesure récente';suspendProgress('Signal GPS perdu. Attends une mesure récente.');}},Math.max(1,GPS.maxAge-(now-timestamp)));
  lastFix=[lat,lon];positionMarker(lastFix,false);
+ // Avant DÉPART : seule la position s'affiche. Aucun guidage, aucune alerte, aucun calcul de trace.
+ if(!departConfirmed&&!demoRunning){$('signal').textContent='GPS actif';return;}
  try{window.BearSons?.spotCheck(lat,lon);}catch{}
  $('accuracy').textContent=fmtM(accuracy);$('signal').textContent=accuracy>GPS.maxAccuracy?'GPS peu précis':'GPS actif';
  lastFixTime=timestamp;if(!lastWalkAt)lastWalkAt=timestamp;
@@ -579,7 +579,7 @@ function startGps(){
  if(!audioChosen)audioEnabled=true;
  void requestWakeLock();
  // Amorçage explicite après geste utilisateur ; la disponibilité audio dépend de Safari.
- audioLabel();speak('Suivi GPS démarré',true);
+ audioLabel();if(departConfirmed||demoRunning)speak('Suivi GPS démarré',true);
  $('toggle').textContent='Arrêter le GPS';$('toggle').setAttribute('aria-pressed','true');
  $('signal').textContent='GPS en attente';status('Recherche du signal GPS…');
  try{
@@ -675,7 +675,11 @@ async function main(){
    // Guidage : seule la portion à venir (250 m) est tracée en bleu, avec des flèches blanches.
    map.addSource('ahead',{type:'geojson',data:line([first,first])});
      // Retour vers le point de départ (dernière partie de la boucle) : bleu pâle pointillé, pour ne pas le confondre avec l'aller.
-   map.addSource('return',{type:'geojson',data:line(trailBetween(Math.max(0,totalMeters-RETURN_M),totalMeters))});
+   map.addSource('return',{type:'geojson',data:line(trailBetween(Math.max(0,totalMeters-RETURN_M),Math.max(0,totalMeters-LAST_M)))});
+   // 100 derniers mètres en rouge, sous la couche grise : ce qui est parcouru reste gris.
+   map.addSource('last',{type:'geojson',data:line(trailBetween(Math.max(0,totalMeters-LAST_M),totalMeters))});
+   map.addLayer({id:'last-halo',type:'line',source:'last',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FFF9F3','line-width':roadWidth(9)}},'progress-halo');
+   map.addLayer({id:'last-bright',type:'line',source:'last',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#D9412B','line-width':roadWidth(7)}},'progress-halo');
    map.addLayer({id:'return-line',type:'line',source:'return',layout:{'line-cap':'butt','line-join':'round'},paint:{'line-color':'#8DB6EE','line-width':roadWidth(6),'line-dasharray':[1.5,1.5]}});
    map.addLayer({id:'ahead-halo',type:'line',source:'ahead',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FFFFFF','line-width':roadWidth(11)}});
    map.addLayer({id:'ahead-bright',type:'line',source:'ahead',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#1E6FD9','line-width':roadWidth(8)}});
@@ -789,8 +793,9 @@ function departGuide(){
  el.hidden=!show;
  if(!show)return;
  // Pas de distance ni d'itinéraire : le joueur rejoint le départ seul, puis touche DÉPART.
- $('depart-title').textContent='Point de départ';
- $('depart-text').textContent='Rejoins le point de départ !';
+ // Avant DÉPART : seul le bouton DÉPART reste visible, sans texte.
+ $('depart-eyebrow').hidden=true;
+ $('depart-title').hidden=true;$('depart-text').hidden=true;
  const act=$('depart-action');act.hidden=false;act.textContent='DÉPART';
  act.onclick=()=>{departConfirmed=true;if(!balade)beginBalade();if(!gpsRunning)startGps();departGuide();};
  const sign=$('depart-guide');if(sign){sign.style.background='#1E6FD9';sign.style.color='#FFFFFF';sign.style.border='4px solid #FFFFFF';}
