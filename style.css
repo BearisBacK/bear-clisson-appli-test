@@ -244,6 +244,8 @@ body.guide-on .instruction,body.guide-on .dashboard,body.guide-on .map-status{di
 .ourson-slot{isolation:isolate}
 
 .place-map-pin.pin-glow.pin-toscane{box-shadow:0 0 0 6px #C96E4B66,0 0 28px 10px #E49A7ACC}
+/* Commerces : repères plus petits pour que la carte reste lisible. */
+.place-map-pin.pin-glow.pin-toscane{min-width:26px;width:26px;min-height:26px;height:26px;font-size:12px;border-width:2px;box-shadow:0 0 0 3px #C96E4B66,0 0 12px 4px #E49A7ACC}
 /* V14 · Mode soleil : contraste renforcé sur la carte et les repères */
 body.sun-mode #map canvas{filter:contrast(1.22) saturate(1.18) brightness(1.04)}
 body.sun-mode .place-map-pin{border-width:4px;box-shadow:0 0 0 3px #FFF9F3,0 6px 16px #000a}

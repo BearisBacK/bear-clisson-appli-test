@@ -735,11 +735,13 @@ async function main(){
   $('pause-end').onclick=()=>{$('pause-sheet').close();try{$('confirm-end-sheet').showModal();}catch{$('confirm-end-sheet').setAttribute('open','');}};
   $('confirm-end-no').onclick=()=>{$('confirm-end-sheet').close();openPauseSheet();};
   // Terminer : archive la balade, puis remet l'écran à zéro (le carnet et les oursons attrapés sont gardés).
-  $('confirm-end-yes').onclick=()=>{$('confirm-end-sheet').close();finishBalade();resetSession(false);$('metres-walked').textContent=fmtKm(0);$('metres-left').textContent=fmtKm(totalMeters);};
+  // TERMINER : la balade est archivée, puis l’écran repart du début, comme à la première ouverture (rechargement).
+  $('confirm-end-yes').onclick=()=>{$('confirm-end-sheet').close();finishBalade();};
   $('pause-sheet').onclose=()=>{pauseSheetOpen=false;if(!keepPaused&&paused)resumeRecording();};
   // Carnet fermé sans REPRENDRE : le parcours repart (sinon la distance restait figée).
   $('rallye')?.addEventListener?.('close',()=>{if(paused&&keepPaused)resumeRecording();});
   $('end-close').onclick=()=>$('end-sheet').close();
+  $('end-sheet').onclose=()=>{if(balade===null)location.reload();};
   // Balade en cours trouvée à l'ouverture : reprendre ou terminer, jamais de reprise silencieuse.
   // Choix obligatoire : Échap ne ferme pas la fenêtre tant qu'on n'a pas choisi (pas de reprise silencieuse plus tard).
   let resumeChoice=false;
