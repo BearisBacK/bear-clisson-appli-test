@@ -123,17 +123,15 @@
     carnet.append(li);
    }
   }
+  const placedAt=new Map();
   for(const spot of valid){
    const card=doc.createElement('article');card.className='spot-card';card.tabIndex=-1;
    const title=doc.createElement('h3');title.textContent=spot.lieu.nom;
    const view=doc.createElement('p');view.textContent=spot.orientation?(spot.orientation.direction+' · '+spot.orientation.cadrage):'';
-   const source=doc.createElement('p');source.className='rallye-note';
-   source.textContent='Sources : '+[spot.lieu.source,spot.positionPriseDeVue.source,spot.orientation?.source,spot.accessibilite.source].filter(Boolean).join(' · ');
    const action=doc.createElement('button');action.type='button';action.textContent='Voir sur la carte';
    action.setAttribute('aria-label','Voir '+spot.lieu.nom+' sur la carte');
    const position=[spot.positionPriseDeVue.longitude,spot.positionPriseDeVue.latitude];
    action.onclick=()=>{panel.close();map.easeTo({center:position,zoom:17});};
-   const note=doc.createElement('p');note.textContent='Accès depuis la trace non validé : aucun détour guidé proposé.';
    // Photo du spot : bouton qui ouvre l'appareil photo, photo rattachée à l'identifiant du spot.
    const photoBox=doc.createElement('div');photoBox.className='spot-photo';
    const gallery=doc.createElement('div');gallery.className='spot-gallery';
@@ -170,11 +168,16 @@
    };
    photoBox.append(gallery,take,file,photoStatus);
    paint();
-   card.append(title,view,source,action,note,photoBox);list.append(card);
+   card.append(title,view,action,photoBox);list.append(card);
    const pin=doc.createElement('button');pin.type='button';pin.className='spot-pin';pin.textContent='📷';
    pin.setAttribute('aria-label','Spot photo : '+spot.lieu.nom);
    pin.onclick=event=>{event.stopPropagation();show();card.focus();};
-   markers.push(new Marker({element:pin}).setLngLat(position).addTo(map));
+   // Deux spots au même endroit (ex. départ et selfie de fin) : le second repère est décalé d'une dizaine de mètres,
+   // sinon il cache le premier et le toucher ouvre le mauvais spot.
+   const key=position[0].toFixed(6)+','+position[1].toFixed(6);
+   const shift=placedAt.has(key)?placedAt.get(key)*0.00009:0;
+   placedAt.set(key,(placedAt.get(key)||0)+1);
+   markers.push(new Marker({element:pin}).setLngLat([position[0]+shift,position[1]+shift]).addTo(map));
   }
   renderCarnet();
   // Les marqueurs DOM MapLibre survivent aux changements de style, sans sprites distants.
