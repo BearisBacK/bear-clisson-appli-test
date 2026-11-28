@@ -3,9 +3,27 @@
   "statut": "publié : spots relevés par l'organisateur",
   "pointsDeVue": [
     {
+      "id": "spot-26",
+      "lieu": {
+        "nom": "Selfie de départ à la GARE DE CLISSON",
+        "source": "Relevé terrain Bear is BacK, novembre 2026"
+      },
+      "positionPriseDeVue": {
+        "latitude": 47.086187,
+        "longitude": -1.28606,
+        "certitude": "vérifiée",
+        "source": "Relevé terrain Bear is BacK, novembre 2026"
+      },
+      "accessibilite": {
+        "accesPublic": true,
+        "arretSur": true,
+        "source": "Relevé terrain Bear is BacK, novembre 2026 (déclaration de l'organisateur)"
+      }
+    },
+    {
       "id": "spot-01",
       "lieu": {
-        "nom": "Spot photo n°1",
+        "nom": "Chapelle St Jacques",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -23,12 +41,30 @@
     {
       "id": "spot-02",
       "lieu": {
-        "nom": "Photo du panneau NOM DE LA RUE",
+        "nom": "Panneau de nom de rue énigmatique",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
-        "latitude": 47.088253,
-        "longitude": -1.281955,
+        "latitude": 47.088199,
+        "longitude": -1.282627,
+        "certitude": "vérifiée",
+        "source": "Relevé terrain Bear is BacK, novembre 2026"
+      },
+      "accessibilite": {
+        "accesPublic": true,
+        "arretSur": true,
+        "source": "Relevé terrain Bear is BacK, novembre 2026 (déclaration de l'organisateur)"
+      }
+    },
+    {
+      "id": "spot-27",
+      "lieu": {
+        "nom": "Ancien bateau lavoir : réalisation de ANIMAJE",
+        "source": "Relevé terrain Bear is BacK, novembre 2026"
+      },
+      "positionPriseDeVue": {
+        "latitude": 47.088049,
+        "longitude": -1.280921,
         "certitude": "vérifiée",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
@@ -41,7 +77,7 @@
     {
       "id": "spot-03",
       "lieu": {
-        "nom": "Pin Parasol",
+        "nom": "Le Pin Parasol au tronc MÉTAL !",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -59,7 +95,7 @@
     {
       "id": "spot-04",
       "lieu": {
-        "nom": "Spot photo n°4",
+        "nom": "La rue Tire-Jarret",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -77,7 +113,7 @@
     {
       "id": "spot-05",
       "lieu": {
-        "nom": "Spot photo n°5",
+        "nom": "L'Échelle du Château",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -95,7 +131,7 @@
     {
       "id": "spot-06",
       "lieu": {
-        "nom": "Spot photo n°6",
+        "nom": "Différents points de vue depuis le Pont de la Vallée",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -111,9 +147,27 @@
       }
     },
     {
+      "id": "spot-28",
+      "lieu": {
+        "nom": "Le Héron de Alain Thomas, de près",
+        "source": "Relevé terrain Bear is BacK, novembre 2026"
+      },
+      "positionPriseDeVue": {
+        "latitude": 47.087719,
+        "longitude": -1.277035,
+        "certitude": "vérifiée",
+        "source": "Relevé terrain Bear is BacK, novembre 2026"
+      },
+      "accessibilite": {
+        "accesPublic": true,
+        "arretSur": true,
+        "source": "Relevé terrain Bear is BacK, novembre 2026 (déclaration de l'organisateur)"
+      }
+    },
+    {
       "id": "spot-07",
       "lieu": {
-        "nom": "Spot photo n°7",
+        "nom": "La Villa de la Garenne Valentin",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -131,12 +185,12 @@
     {
       "id": "spot-08",
       "lieu": {
-        "nom": "Spot photo n°8",
+        "nom": "Le Château et Notre-Dame depuis le Pont Saint-Antoine",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
-        "latitude": 47.086656,
-        "longitude": -1.278024,
+        "latitude": 47.086585,
+        "longitude": -1.277914,
         "certitude": "vérifiée",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
@@ -149,7 +203,7 @@
     {
       "id": "spot-09",
       "lieu": {
-        "nom": "Le Héron de Alain Thomas",
+        "nom": "Le Héron de Alain Thomas de loin",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -167,12 +221,12 @@
     {
       "id": "spot-10",
       "lieu": {
-        "nom": "Vue sur la Feuillée et sur le temple de l'Amitié",
+        "nom": "Vue sur les bureaux Hellfest Prod",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
-        "latitude": 47.085166,
-        "longitude": -1.271319,
+        "latitude": 47.085142,
+        "longitude": -1.271472,
         "certitude": "vérifiée",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
@@ -185,7 +239,7 @@
     {
       "id": "spot-11",
       "lieu": {
-        "nom": "Magnifique point de vue Château + Notre-Dame + Temple de l'Amitié",
+        "nom": "Le Temple de l'Amitié, le Château et Notre-Dame (un des plus beaux spots de Clisson OURS CITY)",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -201,9 +255,27 @@
       }
     },
     {
+      "id": "spot-13",
+      "lieu": {
+        "nom": "La Villa Lemot vue par Diane",
+        "source": "Relevé terrain Bear is BacK, novembre 2026"
+      },
+      "positionPriseDeVue": {
+        "latitude": 47.085568,
+        "longitude": -1.274535,
+        "certitude": "vérifiée",
+        "source": "Relevé terrain Bear is BacK, novembre 2026"
+      },
+      "accessibilite": {
+        "accesPublic": true,
+        "arretSur": true,
+        "source": "Relevé terrain Bear is BacK, novembre 2026 (déclaration de l'organisateur)"
+      }
+    },
+    {
       "id": "spot-12",
       "lieu": {
-        "nom": "Spot photo n°12",
+        "nom": "La Maison du Jardinier",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -219,45 +291,9 @@
       }
     },
     {
-      "id": "spot-13",
-      "lieu": {
-        "nom": "Spot photo n°13",
-        "source": "Relevé terrain Bear is BacK, novembre 2026"
-      },
-      "positionPriseDeVue": {
-        "latitude": 47.085988,
-        "longitude": -1.273643,
-        "certitude": "vérifiée",
-        "source": "Relevé terrain Bear is BacK, novembre 2026"
-      },
-      "accessibilite": {
-        "accesPublic": true,
-        "arretSur": true,
-        "source": "Relevé terrain Bear is BacK, novembre 2026 (déclaration de l'organisateur)"
-      }
-    },
-    {
-      "id": "spot-14",
-      "lieu": {
-        "nom": "Panneau rue Jeanne de Belleville",
-        "source": "Relevé terrain Bear is BacK, novembre 2026"
-      },
-      "positionPriseDeVue": {
-        "latitude": 47.085366,
-        "longitude": -1.265685,
-        "certitude": "vérifiée",
-        "source": "Relevé terrain Bear is BacK, novembre 2026"
-      },
-      "accessibilite": {
-        "accesPublic": true,
-        "arretSur": true,
-        "source": "Relevé terrain Bear is BacK, novembre 2026 (déclaration de l'organisateur)"
-      }
-    },
-    {
       "id": "spot-15",
       "lieu": {
-        "nom": "Spot photo n°15",
+        "nom": "La Sèvre depuis le Pont de l'Arsenal",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -275,7 +311,7 @@
     {
       "id": "spot-16",
       "lieu": {
-        "nom": "Spot photo n°16",
+        "nom": "La Sèvre depuis le Moulin-Neuf",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -293,7 +329,7 @@
     {
       "id": "spot-17",
       "lieu": {
-        "nom": "Spot photo n°17",
+        "nom": "Les gîtes du Moulin-Neuf",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -311,7 +347,7 @@
     {
       "id": "spot-18",
       "lieu": {
-        "nom": "Spot photo n°18",
+        "nom": "Le Moulin à Foulons",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -329,7 +365,7 @@
     {
       "id": "spot-19",
       "lieu": {
-        "nom": "La Grotte de Lourde",
+        "nom": "La Grotte de Lourdes",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -347,7 +383,7 @@
     {
       "id": "spot-20",
       "lieu": {
-        "nom": "Hellfest Productions",
+        "nom": "Hellfest Prod",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -365,7 +401,7 @@
     {
       "id": "spot-21",
       "lieu": {
-        "nom": "Spot photo n°21",
+        "nom": "Vue sur Clisson depuis le Parc du Château",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -383,7 +419,7 @@
     {
       "id": "spot-22",
       "lieu": {
-        "nom": "Spot photo n°22",
+        "nom": "Plusieurs photos depuis la porte du Château",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -401,7 +437,7 @@
     {
       "id": "spot-23",
       "lieu": {
-        "nom": "Spot photo n°23",
+        "nom": "En haut de Tire-Jarret (tu étais en bas tout à l'heure)",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -419,7 +455,7 @@
     {
       "id": "spot-24",
       "lieu": {
-        "nom": "Spot photo n°24",
+        "nom": "La fresque de Notre-Dame",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -437,7 +473,7 @@
     {
       "id": "spot-25",
       "lieu": {
-        "nom": "Spot photo n°25",
+        "nom": "Les Halles de Clisson",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
@@ -453,9 +489,9 @@
       }
     },
     {
-      "id": "spot-26",
+      "id": "spot-26-fin",
       "lieu": {
-        "nom": "La Gare",
+        "nom": "Selfie heureux de fin de balade !",
         "source": "Relevé terrain Bear is BacK, novembre 2026"
       },
       "positionPriseDeVue": {
