@@ -17,6 +17,10 @@
  function clearActive(){remove(BALADE_KEY);}
  // Historique léger (sans le tracé) : identifiant, dates, distance et nombre de points.
  function archive(summary){const list=read(BALADES_KEY)||[];list.unshift(summary);return write(BALADES_KEY,list.slice(0,30));}
- const api={newId,loadActive,saveActive,clearActive,archive};
+ // Circuit choisi (seule valeur gardée hors balade) : une clé, rien de personnel.
+ const CIRCUIT_KEY='bear-circuit-v1';
+ function loadCircuit(){try{return store()?.getItem(CIRCUIT_KEY)||null;}catch{return null;}}
+ function saveCircuit(key){try{store()?.setItem(CIRCUIT_KEY,String(key));return true;}catch{return false;}}
+ const api={newId,loadActive,saveActive,clearActive,archive,loadCircuit,saveCircuit};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BaladeMemoire=api;
 })(globalThis);

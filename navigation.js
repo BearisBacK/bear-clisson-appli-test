@@ -625,7 +625,8 @@ function overview(){
  map.fitBounds(bounds,{padding,pitch:0,bearing:0,duration:700});
 }
 function resumeFollow(){
- follow=true;
+ // Recentrer : retour sur ma position avec le zoom par défaut (pas le dernier zoom manuel).
+ follow=true;userZoom=null;userMoveAt=0;
  const projection=demoRunning?atDistance(demoAlong):matched;
  const point=lastFix||projection?.point||active.points[0];
  camera(point,projection?routeHeading(projection):bearing(active.points[0],atDistance(35).point));
@@ -643,15 +644,34 @@ async function prepareOffline(){
   const registration=await navigator.serviceWorker.ready;registration.active?.postMessage({type:'CHECK_SHELL'});
  }catch{$('offline-status').textContent='Cache hors ligne indisponible. Reste connecté.';}
 }
+// Deux circuits : chacun a son fichier de trace, son empreinte et son identité. Le choix est gardé sur cet appareil.
+const CIRCUITS={
+ clisson:{file:'./data/parcours.json',id:'clisson-2026-11-01',count:1062,hash:'bb7422b793ba4ea43ef3c7938d72764570df8ad3723b7d1d38af004166682f7d'},
+ sevre:{file:'./data/parcours-sevre.json',id:'sevre-cugand-getigne-2026-11-28',count:1632,hash:'37bd94aa8a2b69e4484441a3b687c0498cec306bc7d4eb0f4e0dfcc2122d8c5a'}
+};
+function circuitKey(){const k=globalThis.BaladeMemoire?.loadCircuit?.();return CIRCUITS[k]?k:'clisson';}
+// Changer de circuit : seulement avant la balade (sinon le tracé enregistré ne correspondrait plus). Rechargement pour repartir proprement.
+let circuitChoiceReady=false;
+function initCircuitChoice(){
+ const select=document.getElementById('circuit-select');if(!select||circuitChoiceReady)return;
+ circuitChoiceReady=true;select.value=circuitKey();
+ select.onchange=()=>{
+  const p=loadSavedBalade();
+  if(p&&(Number(p.walked)>0||p.loop)){select.value=circuitKey();status('Termine ou réinitialise la balade en cours avant de changer de circuit.',true);return;}
+  globalThis.BaladeMemoire?.saveCircuit?.(select.value);
+  location.reload();
+ };
+}
 async function main(){
  updateConnection();prepareOffline();
  try{
-  const response=await fetch('./data/parcours.json');if(!response.ok)throw Error('Trace indisponible');
+  const circuit=CIRCUITS[circuitKey()];initCircuitChoice();
+  const response=await fetch(circuit.file);if(!response.ok)throw Error('Trace indisponible');
   const bytes=await response.arrayBuffer();
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-  if(hash!=='bb7422b793ba4ea43ef3c7938d72764570df8ad3723b7d1d38af004166682f7d')throw Error('Empreinte de la trace incorrecte');
+  if(hash!==circuit.hash)throw Error('Empreinte de la trace incorrecte');
   const data=JSON.parse(new TextDecoder().decode(bytes));
-  if(data.parcours?.id!=='clisson-2026-11-01'||data.points?.length!==1062)throw Error('Identité de trace incorrecte');
+  if(data.parcours?.id!==circuit.id||data.points?.length!==circuit.count)throw Error('Identité de trace incorrecte');
   active={...data,points:data.points.map(p=>[p[0],p[1]])};
   loopRoute=LoopNavigation.prepare(active.points);
   cumul=[0];segLengths=[];

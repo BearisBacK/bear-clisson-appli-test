@@ -70,14 +70,15 @@
   let idb=null;
   try{idb=await readPhotosIdb(factory);}catch{return {photos:local,persist:p=>savePhotos(storage,p)};}
   const fromIdb=sanitizePhotos(idb);
-  if(Object.keys(fromIdb).length)return {photos:fromIdb,persist};
-  if(Object.keys(local).length){
-   if(await writePhotosIdb(factory,local)&&JSON.stringify(sanitizePhotos(await readPhotosIdb(factory)))===JSON.stringify(local)){
+  // Fusion par spot : une photo rangée dans localStorage (repli) ne doit jamais disparaître parce qu'IndexedDB contient d'autres spots.
+  const merged={...local,...fromIdb};
+  const sameAsIdb=JSON.stringify(fromIdb)===JSON.stringify(merged);
+  if(Object.keys(local).length&&!sameAsIdb){
+   if(await writePhotosIdb(factory,merged)&&JSON.stringify(sanitizePhotos(await readPhotosIdb(factory)))===JSON.stringify(merged)){
     try{storage?.removeItem(PHOTO_KEY);}catch{/* copie conservée */}
    }
-   return {photos:local,persist};
   }
-  return {photos:{},persist};
+  return {photos:merged,persist};
  }
  // Réduit la photo (900 px, JPEG) avant stockage : quelques dizaines de Ko par spot.
  function shrink(file,max=900){

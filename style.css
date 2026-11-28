@@ -466,3 +466,5 @@ a{color:var(--river)}
 
 /* Sauvegarde du carnet : deux boutons côte à côte, lisibles au pouce. */
 .backup-actions{display:grid;gap:10px;margin:10px 0}
+
+.circuit-choice{display:block;margin:10px 0;font-size:15px}.circuit-choice select{font:inherit;padding:8px;border-radius:10px;max-width:100%}
