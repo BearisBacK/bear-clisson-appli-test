@@ -32,16 +32,16 @@
     B("ourson-cleemputte","CLEEMPUTTE",3.68,348,47.086022,-1.272754,"CLEEMPUTTE (Pierre-Louis van Cleemputte) est un architecte parisien et un professeur de l’École Royale des Beaux-Arts ! Il reprend les travaux de la villa en 1824 quand CRUCY a trouvé ça trop compliqué. Malheureusement, LEMOT meurt avant que la villa soit terminée. Alors, elle a dû attendre l’arrivée de son fils Barthélémy (BARTHY que tu as déjà rencontré) pour recevoir son beau toit et sa grande galerie. Et la prochaine fois que tu iras à la Garenne Lemot, lève bien les yeux vers la grande maison blanche : c’est grâce aux dessins de Cleemputte qu’elle ressemble aujourd’hui à un vrai palais d’Italie !","Le bâtiment est édifié par l'architecte Pierre-Louis van Cleemputte","sources/wikipedia/Domaine_de_la_Garenne_Lemot.txt"),
     B("ourson-arsi","ARSI",4.77,394,47.08332,-1.265662,"ARSI veille sur le pont de l’Arsenal ! Autrefois, ce pont traversait une vraie frontière : d’un côté la Bretagne, de l’autre le Poitou. Mais pourquoi ce nom « Arsenal » ? En 1783, juste en face, on a transformé les vieux moulins pour recycler le fer des canons du roi ! L’usine s’appelait « La Forge » et son grand entrepôt « L’Arsenal ». Aujourd’hui, plus de canons, mais sais-tu que la gendarmerie se trouve juste en haut de cette montée ? Avec eux, ARSI monte la garde pour protéger la rivière.",null,null),
     B("ourson-loulou","LouLou",5.26,419,47.080146,-1.262344,"LOULOU t’accueille au Moulin Neuf ! Ce petit village de gîtes est très malin : il porte le nom de « neuf », mais il a plus de 300 ans ! Autrefois, on y fabriquait des tissus grâce à la force de la rivière, et les ouvriers avaient même leur propre four à pain. LOULOU, lui, est un ourson drôle, intelligent et plein d’humour (c’est le fils de LyLy et le frère de TiTi, que tu verras plus loin). Attention, il est un peu maladroit et trébuche souvent en voulant faire le malin sur les rochers de la chaussée ! S’il est sur ton chemin, il va te faire rire.",null,null),
-    B("ourson-kayak","KAYAK",5.79,478,47.077265,-1.259898,"PEF, c’est le surnom de deux frères : Pierre Et François Cacault ! François voyageait pour représenter la France, et Pierre était artiste peintre. Obligés de quitter l’Italie à cause de la guerre, ils arrivent à Clisson en 1798 et tombent amoureux de la vallée. Ensemble, ils ouvrent un musée rempli de trésors rapportés d’Italie ! Regarde la Sèvre devant toi : aujourd’hui, PEF veille sur la rivière, comme il a veillé sur son ami LEMOT !","y ont fondé un musée","sources/wikipedia/Domaine_de_la_Garenne_Lemot.txt"),
+    B("ourson-kayak","PEF",5.79,478,47.077265,-1.259898,"PEF, c’est le surnom de deux frères : Pierre Et François Cacault ! François voyageait pour représenter la France, et Pierre était artiste peintre. Obligés de quitter l’Italie à cause de la guerre, ils arrivent à Clisson en 1798 et tombent amoureux de la vallée. Ensemble, ils ouvrent un musée rempli de trésors rapportés d’Italie ! Regarde la Sèvre devant toi : aujourd’hui, PEF veille sur la rivière, comme il a veillé sur son ami LEMOT !","y ont fondé un musée","sources/wikipedia/Domaine_de_la_Garenne_Lemot.txt"),
     B("ourson-titi","TiTi",6.62,528,47.074554,-1.251701,"TITI, le petit frère de LouLou et le fils de LyLy, est un ourson très agile ! Il adore grimper dans les arbres, sauter de rocher en rocher et il n’a peur de rien : c’est un vrai courageux ! Depuis la rive de Gétigné, regarde juste en face, de l’autre côté de l’eau, à Cugand : tu vois cette grande maison en pierre au bord de la rivière ? C’est un très vieux moulin ! TITI a repéré un copain ourson qui garde cet endroit. Rejoins-le tranquillement pour découvrir le secret de ce moulin !",null,null),
     B("ourson-foulon","FOULON",7.33,573,47.074762,-1.254249,"FOULON te souhaite la bienvenue au Moulin à Foulon de Gaumier ! Avec ses 500 ans d’histoire, ce moulin est unique : c’est le seul de ce genre encore en état de fonctionner en France ! Regarde la grande roue près de l’eau : autrefois, la force de la rivière faisait bouger d’énormes marteaux en bois de 250 kilos. Ils tapaient pendant des heures sur les tissus de laine pour les rendre tout doux, épais et bien chauds ! Avec FOULON, écoute le bruit de la rivière : on entend presque encore le grand « boum-boum » des marteaux !",null,null),
-    B("ourson-lyly","LyLy",8.81,677,47.080121,-1.26343,"Voici LyLy, la maman de LouLou et TiTi. Elle est belle, intelligente et sportive, et elle a tout fait pour que ses petits ours ne manquent de rien. Même devenus grands, ses enfants restent ses bébés, et elle continue de les chouchouter. Une maman, c’est le meilleur des guides sur un chemin, non ?",null,null),
-    B("ourson-marguerite","MARGUERITE",9.52,746,47.08373,-1.267378,"MARGUERITE de Clisson est la fille d’Olivier V. Après 1420, accusée de trahison envers le duc de Bretagne, elle perd ses biens, dont le château de sa famille. Le château devient alors la propriété du duc. Son histoire rappelle que les châteaux changent de maîtres, mais que les familles, elles, ont une mémoire.","Marguerite de Clisson, fille d'Olivier V","sources/wikipedia/Château_de_Clisson.txt"),
-    B("ourson-benji","BENJI",9.7,759,47.084565,-1.269365,"BENJI est un ours fan de musique, et surtout de rock’n’roll, depuis son enfance. Il connaît les refrains par cœur et tape du pied sur les pavés de Clisson. Ce clin d’œil est pour un ami de Bear is BacK, qui partage la même passion. Et toi, quel est le premier disque que tu as écouté en boucle ?",null,null),
-    B("ourson-plessi","PLESSI",10.09,797,47.082814,-1.273269,"PLESSI veille sur le moulin de Plessard, au fond du parc Henri-IV. Aujourd’hui, le moulin abrite le club de canoë-kayak et une école de danse. Plessi aime le sport et les pas de danse : il te montre le chemin, du pas de côté au pas de deux.",null,null),
-    B("ourson-jeanne","JEANNE",10.27,807,47.082606,-1.275384,"JEANNE de Belleville est une femme courageuse. Quand son mari, Olivier IV, est décapité à Paris en 1343, elle se réfugie en Angleterre avec son fils, Olivier. Il lui faudra du courage et de la patience pour que son fils retrouve ses terres. C’est une histoire de voyage forcé, mais aussi de fidélité.","Sa femme, Jeanne de Belleville, se réfugie en Angleterre avec son fils","sources/wikipedia/Château_de_Clisson.txt"),
-    B("ourson-jipe-body","JIPÉ BODY",10.59,830,47.084895,-1.277719,"JIPÉ BODY est l’ours reporter de Clisson. Il est curieux de tout, et il connaît toute l’histoire de la ville, des châteaux aux moulins. Il est drôle : impossible pour lui de traverser la rue sans qu’un habitant l’arrête pour lui raconter une anecdote. Ce clin d’œil est pour un pionnier de la télévision locale de la vallée de la Sèvre.",null,null),
-    B("ourson-oli","OLI",10.82,860,47.085918,-1.280065,"OLIvier V de Clisson est né dans ce château, et il devient connétable de France en 1380. C’est un homme puissant, mais il réside peu à Clisson. Il fonde aussi la collégiale Notre-Dame, que vous verrez tout à l’heure. Dans les murs de ce château, il y a l’histoire d’un enfant qui a grandi ici, et qui est devenu un grand seigneur.","devenu connétable en 1380","sources/wikipedia/Château_de_Clisson.txt"),
+    B("ourson-lyly","LyLy",8.81,677,47.080121,-1.26343,"LYLY est une maman géniale : belle, drôle, intelligente et sportive, elle encourage LouLou et TiTi dans chaque aventure ! Ce n’est pas un hasard si elle veille ici, à la grotte de la Grenotière. Lève les yeux vers ce rocher aménagé comme la célèbre grotte de Lourdes : en 1947, les habitants ont créé cet endroit pour remercier que les enfants du village aient été protégés pendant la guerre. Ici, peu importe ton histoire ou tes croyances, LYLY t’invite à savourer ce coin de paix au bord de la Sèvre.",null,null),
+    B("ourson-marguerite","MARGUERITE",9.52,746,47.08373,-1.267378,"MARGUERITE porte le nom d’une grande dame du Moyen Âge, Marguerite de Clisson, surnommée « Margot la Boiteuse » ! Fille du célèbre chevalier Olivier V de Clisson, elle était connue pour son caractère bien trempé, mais l’oursonne MARGUERITE, elle, adore le calme de cette rivière. Regarde ces énormes blocs de granit dans la Sèvre : ils ont été polis par l’eau pendant des millions d’années ! En été, on peut même aller dessus pour pique-niquer entre amis. Installe-toi près de MARGUERITE, écoute l’eau couler et recharge tes batteries !","Marguerite de Clisson, fille d'Olivier V","sources/wikipedia/Château_de_Clisson.txt"),
+    B("ourson-benji","BENJI",9.7,759,47.084565,-1.269365,"BENJI monte la garde juste devant la grille de La Feuillée ! Tout à l’heure, l’oursonne Vesta te l’avait montrée de loin avec sa grande cheminée. Maintenant, tu es devant les bureaux du Hellfest, le célèbre festival de musique rock et métal qui fait vibrer Clisson chaque été ! BENJI est un clin d’œil à Ben Barbaud, celui qui a créé cette incroyable aventure musicale. Regarde derrière la grille tout ce qui rappelle le rock : c’est aussi ici, il y a 50 ans, qu’on filmait le dessin animé Le Manège enchanté !",null,null),
+    B("ourson-plessi","PLESSI",10.09,797,47.082814,-1.273269,"PLESSI veille sur le magnifique Moulin de Plessard ! Regarde ce grand bâtiment au bord de l’eau : avec ses briques rouges, ses fenêtres arrondies et ses tuiles rondes, on se croirait en Italie ! Détruit pendant la guerre de 1793, il a été reconstruit au XIXe siècle dans le style italien de Clisson. Bien avant, on y fabriquait du papier et de la farine grâce à la force de la rivière. Regarde aussi la grande chaussée en pierre qui barre la Sèvre : elle servait à retenir l’eau pour faire tourner les roues du moulin !",null,null),
+    B("ourson-jeanne","JEANNE",10.27,807,47.082606,-1.275384,"JEANNE porte le nom de Jeanne de Belleville, une femme pirate du Moyen Âge et la maman d’Olivier V de Clisson ! Elle t’accueille à l’entrée du Parc Henri IV, un lieu magique qui doit son nom au futur roi Henri IV, venu camper ici en 1588. Mais ce parc cache un secret encore plus grand : c’est au cœur de ce parc que vivait l’ours d’Olivier V de Clisson ! C’est aussi ici que l’équipe de Bear is Back a découvert la grotte légendaire et le précieux manuscrit d’Olivier V, qui raconte toutes ses aventures avec son ours. Regarde bien autour de toi !","Sa femme, Jeanne de Belleville, se réfugie en Angleterre avec son fils","sources/wikipedia/Château_de_Clisson.txt"),
+    B("ourson-jipe-body","JIPÉ BODY",10.59,830,47.084895,-1.277719,"JIPÉ BODY, c’est l’ourson qui connaît tout le monde et tous les secrets de Clisson ! Dès qu’il met une patte dehors, impossible de faire dix pas sans qu’on l’arrête toutes les deux minutes pour discuter, comme une vraie star ! Super curieux, il filme les aventures de la ville et soutient Bear is Back. Lève les yeux vers les grands arbres juste au-dessus de ta tête : tout en haut, derrière ce mur de feuilles, se cache le Temple de l’Amitié bâti par Lemot pour ses meilleurs amis ! On ne le voit pas d’ici, mais JIPÉ BODY le sait bien : c’est le coin parfait pour célébrer les vrais copains !",null,null),
+    B("ourson-oli","OLI",10.87,860,47.085809,-1.280424,"OLI, c’est le surnom d’Olivier V de Clisson, un grand chevalier né ici au Moyen Âge, en 1336 ! Il était si courageux qu’il est devenu le chef de toutes les armées du roi de France. Mais son plus beau secret est ailleurs : tout jeune, il a trouvé un petit ourson perdu et l’a adopté ! Ils ont grandi ensemble comme deux vrais frères, et l’ours a toujours veillé sur Olivier et sur Clisson. Aujourd'hui Bear is BacK continue de faire vivre sa légende.","devenu connétable en 1380","sources/wikipedia/Château_de_Clisson.txt"),
     B("ourson-chevalier","ÉCHO",11,884,47.085608,-1.280095,"ÉCHO ne voit pas toujours très bien, mais il entend tout ! Il répète les histoires qu’il entend au pied des murs du château, pour que personne ne les oublie. Si tu cries ton prénom depuis le chemin, peut-être te le rendra-t-il.",null,null),
     B("ourson-menard","MENARD",11.73,990,47.087601,-1.281317,"René Ménard est un architecte nantais. Il reconstruit l’église Notre-Dame en 1887-1888, en s’inspirant d’une basilique de Rome. Le style italien de la ville a été composé par Lemot au début du XIXe siècle. Quand vous entrez dans cette église, vous voyez une ville qui se rêve dans un autre pays.","reconstruite en 1887-1888, par l'architecte nantais René Ménard","sources/wikipedia/Église_Notre-Dame_de_Clisson.txt"),
     B("ourson-caillus","CAILLUS",11.91,1023,47.087369,-1.282432,"CAILLUS est un ours adorable. Il cuisine pour tous les habitants de Clisson, et il est toujours heureux de donner un coup de patte à qui le demande. Un clin d’œil à la charcuterie locale, qui a toujours soutenu Bear is BacK. Et toi, qu’est-ce que tu aimerais qu’il te prépare ?",null,null),
@@ -170,6 +170,28 @@
         .map(p=>({type:'Feature',properties:{id:p.id},geometry:p.geometry}))});
       return {patrimoine:of('patrimoine'),commerce:of('commerce')};
     }
+    // Un repère monument qui tombe sur un ourson est repoussé à côté : le bouton du monument reste visible et touchable, et l'ourson garde son point.
+    function placeGlowPins(){
+      if(typeof map.project!=='function')return;
+      try{
+        const BEAR_R=29; // ourson prêt : 58 px, moitié = 29
+        const bearPx=bears.filter(b=>!caught[b.id]).map(b=>map.project([b.longitude,b.latitude]));
+        for(const [id,m] of glowMarkers){
+          const p=byId.get(id);if(!p||typeof m?.setOffset!=='function')continue;
+          const base=map.project([p.longitude,p.latitude]);
+          const pinR=p.type==='patrimoine'?26:13; // repère doré 52 px, toscane 26 px
+          let x=base.x,y=base.y;
+          for(const q of bearPx){
+            let vx=x-q.x,vy=y-q.y,d=Math.hypot(vx,vy);
+            const need=pinR+BEAR_R+4;
+            if(d>=need)continue;
+            if(d<1){vx=0;vy=-1;d=1;}
+            x=q.x+vx/d*need;y=q.y+vy/d*need;
+          }
+          m.setOffset([x-base.x,y-base.y]);
+        }
+      }catch{ /* projection pas prête : les repères restent à leur place */ }
+    }
     function drawGlow(){
       try{
         const f=glowFeatures();
@@ -192,6 +214,7 @@
         b.onclick=()=>patri?openFiche(id):openShop(id);
         glowMarkers.set(id,marker(b,[p.longitude,p.latitude]));
       }
+      placeGlowPins();
     }
 
     // ---- Oursons ----
@@ -244,7 +267,7 @@
           // Visage animé à l'intérieur : l'animation ne doit jamais toucher le transform de positionnement MapLibre.
           const face=doc.createElement('span');face.className='ourson-face';face.setAttribute('aria-hidden','true');b.append(face);b._face=face;
           b.onclick=()=>tryCatch(bear);
-          m=marker(b,[bear.longitude,bear.latitude],[30,-34]);if(m)m._el=b;bearMarkers.set(bear.id,m);
+          m=marker(b,[bear.longitude,bear.latitude]);if(m)m._el=b;bearMarkers.set(bear.id,m);
         }
         if(!b)continue;
         const got=!!caught[bear.id],ready=!got&&(canCatch(bear,fix)||degradedOk(bear,fix));
@@ -259,6 +282,7 @@
       if(!toCatch)lastRoarId=null;
       showReady(toCatch);
       renderCollection();
+      placeGlowPins();
     }
     // Entrée dans le carnet : appelée une fois la rencontre terminée (ou directement sans module 3D).
     function commitCatch(bear,photo,ctx={}){
@@ -510,6 +534,7 @@
       return r;
     }
     map.on?.('style.load',drawGlow);
+    map.on?.('move',placeGlowPins);
     renderRally();renderBears(null);
     const timer=win.setInterval?.(()=>{if(!doc.hidden)tick();},POLL_MS);
     return {tick,openFiche,tryCatch,setOrga,startDraft,near:()=>new Set(near),caught:()=>({...caught}),rally:()=>allRally(),stop(){win.clearInterval?.(timer);}};
