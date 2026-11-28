@@ -736,7 +736,7 @@ async function main(){
   $('confirm-end-no').onclick=()=>{$('confirm-end-sheet').close();openPauseSheet();};
   // Terminer : archive la balade, puis remet l'écran à zéro (le carnet et les oursons attrapés sont gardés).
   // TERMINER : la balade est archivée, puis l’écran repart du début, comme à la première ouverture (rechargement).
-  $('confirm-end-yes').onclick=()=>{$('confirm-end-sheet').close();finishBalade();};
+  $('confirm-end-yes').onclick=()=>{$('confirm-end-sheet').close();finishBalade();try{location.reload();}catch{/* Rechargement refusé : l’écran de fin reste affiché. */}};
   $('pause-sheet').onclose=()=>{pauseSheetOpen=false;if(!keepPaused&&paused)resumeRecording();};
   // Carnet fermé sans REPRENDRE : le parcours repart (sinon la distance restait figée).
   $('rallye')?.addEventListener?.('close',()=>{if(paused&&keepPaused)resumeRecording();});
