@@ -2302,7 +2302,8 @@
         "url": "https://www.openstreetmap.org/node/7024024138",
         "updatedAt": "2025-10-26T17:53:34Z"
       },
-      "kind": "baby_goods"
+      "kind": "baby_goods",
+      "website": "https://www.autoidunid.fr/"
     },
     {
       "id": "n7024024149",
@@ -2358,7 +2359,8 @@
         "url": "https://www.openstreetmap.org/node/1818881198",
         "updatedAt": "2026-05-04T15:47:27Z"
       },
-      "kind": "butcher"
+      "kind": "butcher",
+      "website": "https://boucherie-proux.com/"
     },
     {
       "id": "n3880692585",
@@ -2386,7 +2388,8 @@
         "url": "https://www.openstreetmap.org/node/8925902105",
         "updatedAt": "2026-03-18T18:30:45Z"
       },
-      "kind": "beauty"
+      "kind": "beauty",
+      "website": "https://juliecarcagno-naturopathe.fr/"
     },
     {
       "id": "w79280583",
@@ -2451,7 +2454,8 @@
             ]
           ]
         ]
-      }
+      },
+      "website": "https://www.carrefour.fr/magasin/express-clisson"
     },
     {
       "id": "n5959789630",
@@ -2465,7 +2469,8 @@
         "url": "https://www.openstreetmap.org/node/5959789630",
         "updatedAt": "2025-03-22T18:48:21Z"
       },
-      "kind": "convenience"
+      "kind": "convenience",
+      "website": "https://www.casavrac.fr/"
     },
     {
       "id": "n7024024144",
@@ -2479,7 +2484,8 @@
         "url": "https://www.openstreetmap.org/node/7024024144",
         "updatedAt": "2026-05-10T23:20:13Z"
       },
-      "kind": "butcher"
+      "kind": "butcher",
+      "website": "https://www.charcuterie-cailler-clisson.fr/"
     },
     {
       "id": "n1818881219",
@@ -2507,7 +2513,8 @@
         "url": "https://www.openstreetmap.org/node/7024024135",
         "updatedAt": "2025-01-23T09:10:20Z"
       },
-      "kind": "houseware"
+      "kind": "houseware",
+      "website": "https://chateigner-arts-de-la-table.com/"
     },
     {
       "id": "n8925902116",
@@ -2591,7 +2598,8 @@
         "url": "https://www.openstreetmap.org/node/7024024131",
         "updatedAt": "2026-09-03T07:35:14Z"
       },
-      "kind": "optician"
+      "kind": "optician",
+      "website": "https://magasins.ecoutervoir.fr/pays-de-la-loire/loire-atlantique/clisson/ecouter-voir-optique-mutualiste-570"
     },
     {
       "id": "n7195313128",
@@ -2605,7 +2613,8 @@
         "url": "https://www.openstreetmap.org/node/7195313128",
         "updatedAt": "2026-08-23T14:07:25Z"
       },
-      "kind": "hearing_aids"
+      "kind": "hearing_aids",
+      "website": "https://www.entendre-clisson.fr"
     },
     {
       "id": "n7015571814",
@@ -2689,7 +2698,8 @@
         "url": "https://www.openstreetmap.org/node/7024024127",
         "updatedAt": "2026-05-04T15:47:20Z"
       },
-      "kind": "travel_agency"
+      "kind": "travel_agency",
+      "website": "https://garden-globe.com/index.php/agence-de-voyages-clisson/"
     },
     {
       "id": "n8583349939",
@@ -2787,7 +2797,8 @@
         "url": "https://www.openstreetmap.org/node/7024024147",
         "updatedAt": "2026-05-04T15:47:33Z"
       },
-      "kind": "games"
+      "kind": "games",
+      "website": "https://lechoppedeslegendes.fr/"
     },
     {
       "id": "n8583349941",
@@ -2815,7 +2826,8 @@
         "url": "https://www.openstreetmap.org/node/5810958518",
         "updatedAt": "2026-07-30T18:52:04Z"
       },
-      "kind": "deli"
+      "kind": "deli",
+      "website": "https://lesvoisines.fr/"
     },
     {
       "id": "n7195313107",
@@ -2857,7 +2869,8 @@
         "url": "https://www.openstreetmap.org/node/7341533227",
         "updatedAt": "2026-05-04T15:47:31Z"
       },
-      "kind": "chocolate"
+      "kind": "chocolate",
+      "website": "http://www.la-duchesse-anne-clisson.com"
     },
     {
       "id": "n10828816951",
@@ -2913,7 +2926,8 @@
         "url": "https://www.openstreetmap.org/node/7195313126",
         "updatedAt": "2026-05-04T15:46:44Z"
       },
-      "kind": "greengrocer"
+      "kind": "greengrocer",
+      "website": "https://www.facebook.com/lejardindemileclisson/"
     },
     {
       "id": "n7063480753",
@@ -2927,7 +2941,8 @@
         "url": "https://www.openstreetmap.org/node/7063480753",
         "updatedAt": "2026-07-30T18:52:01Z"
       },
-      "kind": "gift"
+      "kind": "gift",
+      "website": "https://leamundis.com/"
     },
     {
       "id": "n7195313103",
@@ -2941,7 +2956,8 @@
         "url": "https://www.openstreetmap.org/node/7195313103",
         "updatedAt": "2025-01-26T17:13:33Z"
       },
-      "kind": "interior_decoration"
+      "kind": "interior_decoration",
+      "website": "https://www.lesfillesdalfred.fr"
     },
     {
       "id": "n7024024139",
@@ -2955,7 +2971,8 @@
         "url": "https://www.openstreetmap.org/node/7024024139",
         "updatedAt": "2026-07-30T18:52:01Z"
       },
-      "kind": "clothes"
+      "kind": "clothes",
+      "website": "https://lespimpantes.fr/"
     },
     {
       "id": "n3880691903",
@@ -2969,7 +2986,8 @@
         "url": "https://www.openstreetmap.org/node/3880691903",
         "updatedAt": "2026-07-30T23:31:26Z"
       },
-      "kind": "books"
+      "kind": "books",
+      "website": "http://villes-invisibles.fr/"
     },
     {
       "id": "n7015571805",
@@ -3053,7 +3071,8 @@
         "url": "https://www.openstreetmap.org/node/7015571806",
         "updatedAt": "2026-05-04T15:47:25Z"
       },
-      "kind": "clothes"
+      "kind": "clothes",
+      "website": "https://metropole-clisson.com"
     },
     {
       "id": "n3307343673",
@@ -3081,7 +3100,8 @@
         "url": "https://www.openstreetmap.org/node/7024024150",
         "updatedAt": "2026-07-30T18:52:00Z"
       },
-      "kind": "clothes"
+      "kind": "clothes",
+      "website": "https://www.mllecabestan.fr/"
     },
     {
       "id": "n3880692554",
@@ -3236,7 +3256,8 @@
         "url": "https://www.openstreetmap.org/node/12749788152",
         "updatedAt": "2025-12-27T20:05:49Z"
       },
-      "kind": "fashion_accessories"
+      "kind": "fashion_accessories",
+      "website": "https://www.pierre-de-lune-lithotherapie.com"
     },
     {
       "id": "n7061651827",
@@ -3264,7 +3285,8 @@
         "url": "https://www.openstreetmap.org/node/7063480752",
         "updatedAt": "2025-09-20T19:52:47Z"
       },
-      "kind": "bakery"
+      "kind": "bakery",
+      "website": "https://www.boulangerie-sesame.fr/"
     },
     {
       "id": "n12548763150",
@@ -3306,7 +3328,8 @@
         "url": "https://www.openstreetmap.org/node/8147146413",
         "updatedAt": "2026-05-04T15:46:43Z"
       },
-      "kind": "bicycle"
+      "kind": "bicycle",
+      "website": "https://talbicyclette.fr/"
     },
     {
       "id": "n7015571812",
@@ -3418,7 +3441,8 @@
         "url": "https://www.openstreetmap.org/node/2286489092",
         "updatedAt": "2026-05-04T15:47:04Z"
       },
-      "kind": "e-cigarette"
+      "kind": "e-cigarette",
+      "website": "https://lecoinduvapoteur.fr/le-coin-du-vapoteur/1256-clisson.html"
     },
     {
       "id": "n3728861690",
@@ -3432,7 +3456,8 @@
         "url": "https://www.openstreetmap.org/node/3728861690",
         "updatedAt": "2026-01-08T10:12:39Z"
       },
-      "kind": "florist"
+      "kind": "florist",
+      "website": "https://www.histoiredarom.com/"
     },
     {
       "id": "n3880691902",
@@ -3488,7 +3513,8 @@
         "url": "https://www.openstreetmap.org/node/4315546791",
         "updatedAt": "2026-05-05T14:56:51Z"
       },
-      "kind": "restaurant"
+      "kind": "restaurant",
+      "website": "https://le-quebreizh-clisson.eatbu.com/"
     },
     {
       "id": "n4756444251",
@@ -3572,7 +3598,8 @@
         "url": "https://www.openstreetmap.org/node/7024024129",
         "updatedAt": "2025-09-16T12:27:59Z"
       },
-      "kind": "bar"
+      "kind": "bar",
+      "website": "https://www.lavillatoto.fr/"
     },
     {
       "id": "n7080080102",
@@ -3614,7 +3641,8 @@
         "url": "https://www.openstreetmap.org/node/7195309859",
         "updatedAt": "2026-05-04T15:47:33Z"
       },
-      "kind": "hotel"
+      "kind": "hotel",
+      "website": "https://www.hotel-rivella.fr/"
     },
     {
       "id": "n7205528651",
@@ -3628,7 +3656,8 @@
         "url": "https://www.openstreetmap.org/node/7205528651",
         "updatedAt": "2026-07-30T18:52:06Z"
       },
-      "kind": "restaurant"
+      "kind": "restaurant",
+      "website": "https://madclisson.fr/"
     },
     {
       "id": "n8147177043",
@@ -3656,7 +3685,8 @@
         "url": "https://www.openstreetmap.org/node/8203796382",
         "updatedAt": "2026-05-04T15:47:24Z"
       },
-      "kind": "restaurant"
+      "kind": "restaurant",
+      "website": "https://www.pollen-clisson.com"
     },
     {
       "id": "n8317799598",
@@ -3670,7 +3700,8 @@
         "url": "https://www.openstreetmap.org/node/8317799598",
         "updatedAt": "2026-11-04T23:19:05Z"
       },
-      "kind": "wine"
+      "kind": "wine",
+      "website": "https://www.lacavegranit.fr/"
     },
     {
       "id": "n8322356549",
@@ -3698,7 +3729,8 @@
         "url": "https://www.openstreetmap.org/node/8429449136",
         "updatedAt": "2026-05-04T15:47:31Z"
       },
-      "kind": "doityourself"
+      "kind": "doityourself",
+      "website": "http://www.nature-materiaux.fr/"
     },
     {
       "id": "n8509555031",
@@ -3712,7 +3744,8 @@
         "url": "https://www.openstreetmap.org/node/8509555031",
         "updatedAt": "2025-09-20T19:52:55Z"
       },
-      "kind": "restaurant"
+      "kind": "restaurant",
+      "website": "https://mets-entre-potes.eatbu.com/?lang=fr"
     },
     {
       "id": "n8925902094",
@@ -3740,7 +3773,8 @@
         "url": "https://www.openstreetmap.org/node/8925902100",
         "updatedAt": "2026-07-30T18:52:14Z"
       },
-      "kind": "ice_cream"
+      "kind": "ice_cream",
+      "website": "https://www.lafraiseraie.com"
     },
     {
       "id": "n8925902114",
@@ -3782,7 +3816,8 @@
         "url": "https://www.openstreetmap.org/node/10972112306",
         "updatedAt": "2025-01-30T13:36:38Z"
       },
-      "kind": "toys"
+      "kind": "toys",
+      "website": "https://www.lechoppedeslegendes.fr/"
     },
     {
       "id": "n12441299922",
@@ -3810,7 +3845,8 @@
         "url": "https://www.openstreetmap.org/node/12573941103",
         "updatedAt": "2026-09-24T09:13:54Z"
       },
-      "kind": "restaurant"
+      "kind": "restaurant",
+      "website": "https://www.tullirestaurant.fr/"
     },
     {
       "id": "n13631196006",
@@ -3838,7 +3874,8 @@
         "url": "https://www.openstreetmap.org/node/13631196027",
         "updatedAt": "2026-07-16T10:14:05Z"
       },
-      "kind": "fashion_accessories"
+      "kind": "fashion_accessories",
+      "website": "https://studiogrimel.com/"
     },
     {
       "id": "w79280909",
@@ -4000,7 +4037,8 @@
             ]
           ]
         ]
-      }
+      },
+      "website": "https://www.intermarche.com/magasins/06582/clisson-44190/infos-pratiques"
     },
     {
       "id": "w79281631",
@@ -4137,7 +4175,8 @@
             ]
           ]
         ]
-      }
+      },
+      "website": "https://www.pharmaciedumoulin-clisson.fr/"
     },
     {
       "id": "w79282357",
@@ -4417,7 +4456,8 @@
             ]
           ]
         ]
-      }
+      },
+      "website": "https://restaurant-delavallee.com/"
     },
     {
       "id": "w79285670",
@@ -4518,7 +4558,8 @@
             ]
           ]
         ]
-      }
+      },
+      "website": "https://www.hotel-villa-saint-antoine.com/"
     },
     {
       "id": "w79287397",
@@ -4991,7 +5032,8 @@
             ]
           ]
         ]
-      }
+      },
+      "website": "https://www.ternelia.com/village-vacances/fr/601/village-vacances-en-loire-atlantique-puy-du-fou-village-vacances-ternelia.html"
     },
     {
       "id": "w467631304",

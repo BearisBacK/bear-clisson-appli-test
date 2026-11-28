@@ -133,6 +133,12 @@
     const shippedPoints=(Array.isArray(shipped)?shipped:[]).filter(validRallyPoint);
     const glowMarkers=new Map(),bearMarkers=new Map(),rallyMarkers=new Map();
     const toast=msg=>{const t=el('decouverte-toast');if(!t)return;t.textContent=msg;t.hidden=false;win.clearTimeout?.(toastTimer);toastTimer=win.setTimeout?.(()=>{t.hidden=true;},6000);};
+    // Commerce : ouvre son site web (si connu) dans un nouvel onglet ; sinon un message discret.
+    function openShop(id){
+      const p=byId.get(id);if(!p)return false;
+      if(typeof p.website==='string'&&/^https:\/\//.test(p.website)){try{win.open?.(p.website,'_blank','noopener');return true;}catch{/* Ouverture bloquée : rien à faire de plus. */}}
+      toast(p.name+' · pas encore de site connu pour ce commerce.');return false;
+    }
     // offset : décalage purement visuel en pixels (les coordonnées OSM restent inchangées).
     const marker=(element,lngLat,offset)=>{try{return new Marker(offset?{element,offset}:{element}).setLngLat(lngLat).addTo(map);}catch{return null;}};
 
@@ -183,7 +189,7 @@
         const p=byId.get(id),b=doc.createElement('button'),patri=p.type==='patrimoine';
         b.type='button';b.className='place-map-pin pin-glow '+(patri?'pin-gold':'pin-toscane');b.textContent='◆';
         b.setAttribute('aria-label',p.name+(patri?' — tu es tout près, touche pour lire son histoire':' — tu es tout près de ce commerce'));
-        b.onclick=()=>patri?openFiche(id):toast(p.name+' · une adresse de la ville à découvrir sur ta route.');
+        b.onclick=()=>patri?openFiche(id):openShop(id);
         glowMarkers.set(id,marker(b,[p.longitude,p.latitude]));
       }
     }
@@ -492,7 +498,7 @@
         const patri=p.type==='patrimoine';
         placeBtn.textContent=patri?'◆ '+p.name+' · touche pour lire son histoire':'◆ '+p.name+' · touche pour voir ce commerce';
         placeBtn.setAttribute('aria-label',p.name+(patri?' : touche pour lire son histoire':' : touche pour voir ce commerce'));
-        placeBtn.onclick=()=>patri?openFiche(id):toast(p.name+' · une adresse de la ville à découvrir sur ta route.');
+        placeBtn.onclick=()=>patri?openFiche(id):openShop(id);
         placeBtn.hidden=false;
       }catch{/* Bouton facultatif : le repère doré reste disponible. */}
     }
