@@ -133,7 +133,8 @@ function openPauseSheet(){
  if(!wasPaused)speak('Mise en pause',true);
  $('pause-open').textContent='● En pause';
  const sheet=$('pause-sheet');
- if(!sheet.open){try{sheet.showModal();}catch{sheet.setAttribute('open','');}}
+ // Non modal : les autres touches de l'écran (ours, repères, carnet) restent accessibles pendant la pause.
+ if(!sheet.open){try{sheet.show();}catch{sheet.setAttribute('open','');}}
  // Démo : la pause fige aussi le promeneur, pour attraper un ours et lire tranquillement.
  if(demoRunning&&!demoPaused)$('demo-pause').click();
 }
@@ -731,7 +732,10 @@ async function main(){
   $('pause-open').onclick=openPauseSheet;
   $('pause-resume').onclick=()=>{$('pause-sheet').close();if(demoRunning&&demoPaused&&demoAlong<totalMeters)$('demo-pause').click();};
   $('pause-carnet').onclick=()=>{keepPaused=true;$('pause-sheet').close();$('rallye-open')?.click();};
-  $('pause-end').onclick=()=>{$('pause-sheet').close();finishBalade();};
+  $('pause-end').onclick=()=>{$('pause-sheet').close();try{$('confirm-end-sheet').showModal();}catch{$('confirm-end-sheet').setAttribute('open','');}};
+  $('confirm-end-no').onclick=()=>{$('confirm-end-sheet').close();openPauseSheet();};
+  // Terminer : archive la balade, puis remet l'écran à zéro (le carnet et les oursons attrapés sont gardés).
+  $('confirm-end-yes').onclick=()=>{$('confirm-end-sheet').close();finishBalade();resetSession(false);$('metres-walked').textContent=fmtKm(0);$('metres-left').textContent=fmtKm(totalMeters);};
   $('pause-sheet').onclose=()=>{pauseSheetOpen=false;if(!keepPaused&&paused)resumeRecording();};
   // Carnet fermé sans REPRENDRE : le parcours repart (sinon la distance restait figée).
   $('rallye')?.addEventListener?.('close',()=>{if(paused&&keepPaused)resumeRecording();});
