@@ -181,7 +181,7 @@
       for(const id of near){
         if(glowMarkers.has(id))continue;
         const p=byId.get(id),b=doc.createElement('button'),patri=p.type==='patrimoine';
-        b.type='button';b.className='place-map-pin pin-glow '+(patri?'pin-gold':'pin-toscane');b.textContent=patri?'◆':'●';
+        b.type='button';b.className='place-map-pin pin-glow '+(patri?'pin-gold':'pin-toscane');b.textContent='◆';
         b.setAttribute('aria-label',p.name+(patri?' — tu es tout près, touche pour lire son histoire':' — tu es tout près de ce commerce'));
         b.onclick=()=>patri?openFiche(id):toast(p.name+' · une adresse de la ville à découvrir sur ta route.');
         glowMarkers.set(id,marker(b,[p.longitude,p.latitude]));
@@ -479,7 +479,8 @@
     let placeBtn=null;
     function showPlaceReady(){
       try{
-        const id=[...near].find(x=>byId.get(x)?.type==='patrimoine');
+        // Patrimoine d’abord, puis commerce : même bandeau du haut, même repère lumineux.
+        const id=[...near].find(x=>byId.get(x)?.type==='patrimoine')||[...near].find(x=>byId.get(x)?.type==='commerce');
         const accueil=doc.getElementById('welcome');
         if(!id||(accueil&&!accueil.hidden)){if(placeBtn)placeBtn.hidden=true;return;}
         if(!placeBtn&&doc.createElement&&doc.body?.append){
@@ -488,16 +489,17 @@
         }
         if(!placeBtn)return;
         const p=byId.get(id);
-        placeBtn.textContent='◆ '+p.name+' · touche pour lire son histoire';
-        placeBtn.setAttribute('aria-label',p.name+' : touche pour lire son histoire');
-        placeBtn.onclick=()=>openFiche(id);
+        const patri=p.type==='patrimoine';
+        placeBtn.textContent=patri?'◆ '+p.name+' · touche pour lire son histoire':'◆ '+p.name+' · touche pour voir ce commerce';
+        placeBtn.setAttribute('aria-label',p.name+(patri?' : touche pour lire son histoire':' : touche pour voir ce commerce'));
+        placeBtn.onclick=()=>patri?openFiche(id):toast(p.name+' · une adresse de la ville à découvrir sur ta route.');
         placeBtn.hidden=false;
       }catch{/* Bouton facultatif : le repère doré reste disponible. */}
     }
     function tick(fix=getFix(),now=Date.now()){
       const r=updateNear(near,allPlaces,fix,now);
       near=r.near;
-      if(r.entered.length){try{win.BearSons?.bonne();}catch{}const p=byId.get(r.entered[0]);toast('✨ '+p.name+' s’illumine ! '+(p.type==='patrimoine'?'Touche le repère doré pour découvrir son histoire.':'Touche son repère pour le découvrir.'));try{win.navigator?.vibrate?.([40,60,40]);}catch{}}
+      if(r.entered.length){try{win.BearSons?.bonne();}catch{}const p=byId.get(r.entered[0]);toast('✨ '+p.name+' s’illumine ! '+(p.type==='patrimoine'?'Touche le repère doré pour découvrir son histoire.':'Touche le repère toscane pour voir ce commerce.'));try{win.navigator?.vibrate?.([40,60,40]);}catch{}}
       drawGlow();showPlaceReady();renderBears(fix);
       return r;
     }
