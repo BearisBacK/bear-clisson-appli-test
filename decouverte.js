@@ -11,7 +11,7 @@
   // Mode secours : si l'ours bogue, il se valide après 2 min à moins de 60 m.
   const DEGRADED_MS=120000, DEGRADED_NEAR_M=60; let stuck=null;
   // Mise en avant des commerces suspendue : seuls les lieux de patrimoine sont suivis (aucun repère commerce).
-  const COMMERCES_ACTIVE=false;
+  const COMMERCES_ACTIVE=true;
   const BEARS_KEY='bear-oursons-v1', RALLY_KEY='bear-rallye-points-v1';
   const BOX={minLat:46.95,maxLat:47.25,minLon:-1.5,maxLon:-1.05};
   // 14 oursons, espacés d’au moins 500 m le long du parcours (ordre du parcours). Chacun sur un point réel de data/parcours.json (index « i »).

@@ -13,7 +13,7 @@
   const nonempty=s=>typeof s==='string'&&s.trim().length>0;
 
   // Mise en avant des commerces suspendue : seul le patrimoine est affiché. Les partenaires viendront plus tard.
-  let COMMERCES_ACTIVE=false;
+  let COMMERCES_ACTIVE=true;
   function eligible(item){
     return !!(item&&/^[nw][0-9]+$/.test(item.id)&&
       (item.type==='patrimoine'||(COMMERCES_ACTIVE&&item.type==='commerce'))&&nonempty(item.name)&&
