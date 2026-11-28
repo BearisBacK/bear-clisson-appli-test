@@ -134,6 +134,8 @@ function openPauseSheet(){
  $('pause-open').textContent='● En pause';
  const sheet=$('pause-sheet');
  if(!sheet.open){try{sheet.showModal();}catch{sheet.setAttribute('open','');}}
+ // Démo : la pause fige aussi le promeneur, pour attraper un ours et lire tranquillement.
+ if(demoRunning&&!demoPaused)$('demo-pause').click();
 }
 // Pause automatique : aucun écran ni annonce, seulement un message discret. Reprise dès un déplacement.
 function autoPause(lat,lon){
@@ -727,7 +729,7 @@ async function main(){
   $('fit').onclick=overview;$('center').onclick=resumeFollow;
   $('zoom-in').onclick=()=>zoomBy(1);$('zoom-out').onclick=()=>zoomBy(-1);
   $('pause-open').onclick=openPauseSheet;
-  $('pause-resume').onclick=()=>{$('pause-sheet').close();};
+  $('pause-resume').onclick=()=>{$('pause-sheet').close();if(demoRunning&&demoPaused&&demoAlong<totalMeters)$('demo-pause').click();};
   $('pause-carnet').onclick=()=>{keepPaused=true;$('pause-sheet').close();$('rallye-open')?.click();};
   $('pause-end').onclick=()=>{$('pause-sheet').close();finishBalade();};
   $('pause-sheet').onclose=()=>{pauseSheetOpen=false;if(!keepPaused&&paused)resumeRecording();};

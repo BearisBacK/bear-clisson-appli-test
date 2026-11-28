@@ -3335,6 +3335,706 @@
         "updatedAt": "2026-05-04T15:46:59Z"
       },
       "kind": "clothes"
+    },
+    {
+      "id": "n1818881191",
+      "type": "commerce",
+      "name": "Olio e Burro",
+      "longitude": -1.2824476,
+      "latitude": 47.0877339,
+      "osm": {
+        "type": "node",
+        "id": 1818881191,
+        "url": "https://www.openstreetmap.org/node/1818881191",
+        "updatedAt": "2026-05-04T15:46:48Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n1818881196",
+      "type": "commerce",
+      "name": "Au Pied de l'Escalier",
+      "longitude": -1.2808081,
+      "latitude": 47.0872413,
+      "osm": {
+        "type": "node",
+        "id": 1818881196,
+        "url": "https://www.openstreetmap.org/node/1818881196",
+        "updatedAt": "2025-01-23T09:10:20Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n1818881199",
+      "type": "commerce",
+      "name": "Chef ! Chef !",
+      "longitude": -1.2822176,
+      "latitude": 47.0875892,
+      "osm": {
+        "type": "node",
+        "id": 1818881199,
+        "url": "https://www.openstreetmap.org/node/1818881199",
+        "updatedAt": "2026-05-04T15:47:34Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n1818881214",
+      "type": "commerce",
+      "name": "Pharmacie Méneux",
+      "longitude": -1.2827098,
+      "latitude": 47.0880704,
+      "osm": {
+        "type": "node",
+        "id": 1818881214,
+        "url": "https://www.openstreetmap.org/node/1818881214",
+        "updatedAt": "2026-07-30T18:51:58Z"
+      },
+      "kind": "pharmacy"
+    },
+    {
+      "id": "n1818881235",
+      "type": "commerce",
+      "name": "Cave Amphore",
+      "longitude": -1.2819811,
+      "latitude": 47.0867895,
+      "osm": {
+        "type": "node",
+        "id": 1818881235,
+        "url": "https://www.openstreetmap.org/node/1818881235",
+        "updatedAt": "2026-05-04T15:47:18Z"
+      },
+      "kind": "alcohol"
+    },
+    {
+      "id": "n2286489092",
+      "type": "commerce",
+      "name": "Le Coin du Vapoteur",
+      "longitude": -1.2824183,
+      "latitude": 47.0872092,
+      "osm": {
+        "type": "node",
+        "id": 2286489092,
+        "url": "https://www.openstreetmap.org/node/2286489092",
+        "updatedAt": "2026-05-04T15:47:04Z"
+      },
+      "kind": "e-cigarette"
+    },
+    {
+      "id": "n3728861690",
+      "type": "commerce",
+      "name": "Histoire d'Arôm",
+      "longitude": -1.2810894,
+      "latitude": 47.0948974,
+      "osm": {
+        "type": "node",
+        "id": 3728861690,
+        "url": "https://www.openstreetmap.org/node/3728861690",
+        "updatedAt": "2026-01-08T10:12:39Z"
+      },
+      "kind": "florist"
+    },
+    {
+      "id": "n3880691902",
+      "type": "commerce",
+      "name": "Kebab Les Halles",
+      "longitude": -1.2818181,
+      "latitude": 47.0874262,
+      "osm": {
+        "type": "node",
+        "id": 3880691902,
+        "url": "https://www.openstreetmap.org/node/3880691902",
+        "updatedAt": "2026-05-05T14:56:53Z"
+      },
+      "kind": "fast_food"
+    },
+    {
+      "id": "n3880692583",
+      "type": "commerce",
+      "name": "Le Chat Botté",
+      "longitude": -1.2821795,
+      "latitude": 47.0874086,
+      "osm": {
+        "type": "node",
+        "id": 3880692583,
+        "url": "https://www.openstreetmap.org/node/3880692583",
+        "updatedAt": "2026-07-30T23:31:26Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n4315493191",
+      "type": "commerce",
+      "name": "Sanya",
+      "longitude": -1.2860393,
+      "latitude": 47.0868408,
+      "osm": {
+        "type": "node",
+        "id": 4315493191,
+        "url": "https://www.openstreetmap.org/node/4315493191",
+        "updatedAt": "2026-01-08T10:12:39Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n4315546791",
+      "type": "commerce",
+      "name": "Québreizh",
+      "longitude": -1.285459,
+      "latitude": 47.0860286,
+      "osm": {
+        "type": "node",
+        "id": 4315546791,
+        "url": "https://www.openstreetmap.org/node/4315546791",
+        "updatedAt": "2026-05-05T14:56:51Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n4756444251",
+      "type": "commerce",
+      "name": "Le Tivoli",
+      "longitude": -1.282246,
+      "latitude": 47.0847849,
+      "osm": {
+        "type": "node",
+        "id": 4756444251,
+        "url": "https://www.openstreetmap.org/node/4756444251",
+        "updatedAt": "2026-01-08T10:12:39Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n5944845209",
+      "type": "commerce",
+      "name": "Centr'halles Café",
+      "longitude": -1.283319,
+      "latitude": 47.0880732,
+      "osm": {
+        "type": "node",
+        "id": 5944845209,
+        "url": "https://www.openstreetmap.org/node/5944845209",
+        "updatedAt": "2026-07-30T18:51:56Z"
+      },
+      "kind": "bar"
+    },
+    {
+      "id": "n6598704588",
+      "type": "commerce",
+      "name": "Auberge de la Cascade",
+      "longitude": -1.2840917,
+      "latitude": 47.0935886,
+      "osm": {
+        "type": "node",
+        "id": 6598704588,
+        "url": "https://www.openstreetmap.org/node/6598704588",
+        "updatedAt": "2026-07-30T18:52:24Z"
+      },
+      "kind": "hotel"
+    },
+    {
+      "id": "n7015571804",
+      "type": "commerce",
+      "name": "Pampa",
+      "longitude": -1.2825298,
+      "latitude": 47.0874751,
+      "osm": {
+        "type": "node",
+        "id": 7015571804,
+        "url": "https://www.openstreetmap.org/node/7015571804",
+        "updatedAt": "2026-07-30T18:52:04Z"
+      },
+      "kind": "clothes"
+    },
+    {
+      "id": "n7015571813",
+      "type": "commerce",
+      "name": "City'Vap",
+      "longitude": -1.2823889,
+      "latitude": 47.0865661,
+      "osm": {
+        "type": "node",
+        "id": 7015571813,
+        "url": "https://www.openstreetmap.org/node/7015571813",
+        "updatedAt": "2025-08-05T15:10:40Z"
+      },
+      "kind": "e-cigarette"
+    },
+    {
+      "id": "n7024024129",
+      "type": "commerce",
+      "name": "La Villa Toto",
+      "longitude": -1.2833686,
+      "latitude": 47.0884398,
+      "osm": {
+        "type": "node",
+        "id": 7024024129,
+        "url": "https://www.openstreetmap.org/node/7024024129",
+        "updatedAt": "2025-09-16T12:27:59Z"
+      },
+      "kind": "bar"
+    },
+    {
+      "id": "n7080080102",
+      "type": "commerce",
+      "name": "Court-Circuit",
+      "longitude": -1.2833739,
+      "latitude": 47.0879949,
+      "osm": {
+        "type": "node",
+        "id": 7080080102,
+        "url": "https://www.openstreetmap.org/node/7080080102",
+        "updatedAt": "2026-05-04T15:46:47Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n7080080105",
+      "type": "commerce",
+      "name": "Le Bar des Halles",
+      "longitude": -1.2824388,
+      "latitude": 47.0872495,
+      "osm": {
+        "type": "node",
+        "id": 7080080105,
+        "url": "https://www.openstreetmap.org/node/7080080105",
+        "updatedAt": "2026-07-30T18:52:05Z"
+      },
+      "kind": "bar"
+    },
+    {
+      "id": "n7195309859",
+      "type": "commerce",
+      "name": "Rivella",
+      "longitude": -1.2858852,
+      "latitude": 47.0864286,
+      "osm": {
+        "type": "node",
+        "id": 7195309859,
+        "url": "https://www.openstreetmap.org/node/7195309859",
+        "updatedAt": "2026-05-04T15:47:33Z"
+      },
+      "kind": "hotel"
+    },
+    {
+      "id": "n7205528651",
+      "type": "commerce",
+      "name": "MAD",
+      "longitude": -1.2816403,
+      "latitude": 47.0870543,
+      "osm": {
+        "type": "node",
+        "id": 7205528651,
+        "url": "https://www.openstreetmap.org/node/7205528651",
+        "updatedAt": "2026-07-30T18:52:06Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n8147177043",
+      "type": "commerce",
+      "name": "Pizzaland",
+      "longitude": -1.2860684,
+      "latitude": 47.0878114,
+      "osm": {
+        "type": "node",
+        "id": 8147177043,
+        "url": "https://www.openstreetmap.org/node/8147177043",
+        "updatedAt": "2026-07-16T10:14:05Z"
+      },
+      "kind": "fast_food"
+    },
+    {
+      "id": "n8203796382",
+      "type": "commerce",
+      "name": "Pollen",
+      "longitude": -1.281673,
+      "latitude": 47.0869357,
+      "osm": {
+        "type": "node",
+        "id": 8203796382,
+        "url": "https://www.openstreetmap.org/node/8203796382",
+        "updatedAt": "2026-05-04T15:47:24Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n8317799598",
+      "type": "commerce",
+      "name": "Granit",
+      "longitude": -1.2784518,
+      "latitude": 47.0893245,
+      "osm": {
+        "type": "node",
+        "id": 8317799598,
+        "url": "https://www.openstreetmap.org/node/8317799598",
+        "updatedAt": "2026-11-04T23:19:05Z"
+      },
+      "kind": "wine"
+    },
+    {
+      "id": "n8322356549",
+      "type": "commerce",
+      "name": "Juste un Jus",
+      "longitude": -1.2792987,
+      "latitude": 47.087112,
+      "osm": {
+        "type": "node",
+        "id": 8322356549,
+        "url": "https://www.openstreetmap.org/node/8322356549",
+        "updatedAt": "2026-07-30T23:31:26Z"
+      },
+      "kind": "fast_food"
+    },
+    {
+      "id": "n8429449136",
+      "type": "commerce",
+      "name": "Nature Matériaux",
+      "longitude": -1.2870971,
+      "latitude": 47.0813828,
+      "osm": {
+        "type": "node",
+        "id": 8429449136,
+        "url": "https://www.openstreetmap.org/node/8429449136",
+        "updatedAt": "2026-05-04T15:47:31Z"
+      },
+      "kind": "doityourself"
+    },
+    {
+      "id": "n8509555031",
+      "type": "commerce",
+      "name": "Mets entre potes",
+      "longitude": -1.2833575,
+      "latitude": 47.0869667,
+      "osm": {
+        "type": "node",
+        "id": 8509555031,
+        "url": "https://www.openstreetmap.org/node/8509555031",
+        "updatedAt": "2025-09-20T19:52:55Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n8925902094",
+      "type": "commerce",
+      "name": "Natur'Hell Bros",
+      "longitude": -1.2818627,
+      "latitude": 47.0874095,
+      "osm": {
+        "type": "node",
+        "id": 8925902094,
+        "url": "https://www.openstreetmap.org/node/8925902094",
+        "updatedAt": "2025-01-23T09:10:20Z"
+      },
+      "kind": "cannabis"
+    },
+    {
+      "id": "n8925902100",
+      "type": "commerce",
+      "name": "La Fraiseraie",
+      "longitude": -1.2783758,
+      "latitude": 47.0869423,
+      "osm": {
+        "type": "node",
+        "id": 8925902100,
+        "url": "https://www.openstreetmap.org/node/8925902100",
+        "updatedAt": "2026-07-30T18:52:14Z"
+      },
+      "kind": "ice_cream"
+    },
+    {
+      "id": "n8925902114",
+      "type": "commerce",
+      "name": "Beck's Café",
+      "longitude": -1.2815732,
+      "latitude": 47.0872941,
+      "osm": {
+        "type": "node",
+        "id": 8925902114,
+        "url": "https://www.openstreetmap.org/node/8925902114",
+        "updatedAt": "2026-07-30T23:31:26Z"
+      },
+      "kind": "cafe"
+    },
+    {
+      "id": "n9901806773",
+      "type": "commerce",
+      "name": "La Clissonnaise",
+      "longitude": -1.2822204,
+      "latitude": 47.085755,
+      "osm": {
+        "type": "node",
+        "id": 9901806773,
+        "url": "https://www.openstreetmap.org/node/9901806773",
+        "updatedAt": "2022-07-21T12:29:12Z"
+      },
+      "kind": "pub"
+    },
+    {
+      "id": "n10972112306",
+      "type": "commerce",
+      "name": "L'Échoppe des Légendes",
+      "longitude": -1.2834959,
+      "latitude": 47.0857174,
+      "osm": {
+        "type": "node",
+        "id": 10972112306,
+        "url": "https://www.openstreetmap.org/node/10972112306",
+        "updatedAt": "2025-01-30T13:36:38Z"
+      },
+      "kind": "toys"
+    },
+    {
+      "id": "n12441299922",
+      "type": "commerce",
+      "name": "La Petite Crêperie",
+      "longitude": -1.2785394,
+      "latitude": 47.087071,
+      "osm": {
+        "type": "node",
+        "id": 12441299922,
+        "url": "https://www.openstreetmap.org/node/12441299922",
+        "updatedAt": "2026-05-04T15:47:27Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n12573941103",
+      "type": "commerce",
+      "name": "Tulli",
+      "longitude": -1.2834322,
+      "latitude": 47.0869605,
+      "osm": {
+        "type": "node",
+        "id": 12573941103,
+        "url": "https://www.openstreetmap.org/node/12573941103",
+        "updatedAt": "2026-09-24T09:13:54Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "n13631196006",
+      "type": "commerce",
+      "name": "Drop",
+      "longitude": -1.2828596,
+      "latitude": 47.0870276,
+      "osm": {
+        "type": "node",
+        "id": 13631196006,
+        "url": "https://www.openstreetmap.org/node/13631196006",
+        "updatedAt": "2026-07-16T10:14:05Z"
+      },
+      "kind": "cafe"
+    },
+    {
+      "id": "n13631196027",
+      "type": "commerce",
+      "name": "Studio Grimel",
+      "longitude": -1.2867118,
+      "latitude": 47.0821509,
+      "osm": {
+        "type": "node",
+        "id": 13631196027,
+        "url": "https://www.openstreetmap.org/node/13631196027",
+        "updatedAt": "2026-07-16T10:14:05Z"
+      },
+      "kind": "fashion_accessories"
+    },
+    {
+      "id": "w79280909",
+      "type": "commerce",
+      "name": "Tattoo Crossover",
+      "longitude": -1.2783994,
+      "latitude": 47.089684,
+      "osm": {
+        "type": "way",
+        "id": 79280909,
+        "url": "https://www.openstreetmap.org/way/79280909",
+        "updatedAt": "2025-08-04T13:27:31Z"
+      },
+      "kind": "clothes"
+    },
+    {
+      "id": "w79281089",
+      "type": "commerce",
+      "name": "Intermarché",
+      "longitude": -1.2924192,
+      "latitude": 47.0942702,
+      "osm": {
+        "type": "way",
+        "id": 79281089,
+        "url": "https://www.openstreetmap.org/way/79281089",
+        "updatedAt": "2026-09-01T12:28:09Z"
+      },
+      "kind": "supermarket"
+    },
+    {
+      "id": "w79281631",
+      "type": "commerce",
+      "name": "Pharmacie du Moulin",
+      "longitude": -1.282043,
+      "latitude": 47.0960678,
+      "osm": {
+        "type": "way",
+        "id": 79281631,
+        "url": "https://www.openstreetmap.org/way/79281631",
+        "updatedAt": "2022-01-27T23:40:17Z"
+      },
+      "kind": "pharmacy"
+    },
+    {
+      "id": "w79282357",
+      "type": "commerce",
+      "name": "Shelf",
+      "longitude": -1.2824382,
+      "latitude": 47.0946891,
+      "osm": {
+        "type": "way",
+        "id": 79282357,
+        "url": "https://www.openstreetmap.org/way/79282357",
+        "updatedAt": "2022-01-27T23:40:17Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "w79282835",
+      "type": "commerce",
+      "name": "La Courtine",
+      "longitude": -1.2817778,
+      "latitude": 47.084738,
+      "osm": {
+        "type": "way",
+        "id": 79282835,
+        "url": "https://www.openstreetmap.org/way/79282835",
+        "updatedAt": "2025-02-01T10:18:06Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "w79284322",
+      "type": "commerce",
+      "name": "Chez Nam's",
+      "longitude": -1.2787364,
+      "latitude": 47.0897886,
+      "osm": {
+        "type": "way",
+        "id": 79284322,
+        "url": "https://www.openstreetmap.org/way/79284322",
+        "updatedAt": "2026-07-30T18:52:18Z"
+      },
+      "kind": "fast_food"
+    },
+    {
+      "id": "w79284470",
+      "type": "commerce",
+      "name": "Restaurant de la Vallée",
+      "longitude": -1.2792981,
+      "latitude": 47.0872474,
+      "osm": {
+        "type": "way",
+        "id": 79284470,
+        "url": "https://www.openstreetmap.org/way/79284470",
+        "updatedAt": "2025-01-30T13:36:38Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "w79285670",
+      "type": "commerce",
+      "name": "Villa Saint-Antoine",
+      "longitude": -1.278607,
+      "latitude": 47.0868312,
+      "osm": {
+        "type": "way",
+        "id": 79285670,
+        "url": "https://www.openstreetmap.org/way/79285670",
+        "updatedAt": "2026-01-08T10:12:39Z"
+      },
+      "kind": "hotel"
+    },
+    {
+      "id": "w79287397",
+      "type": "commerce",
+      "name": "BSL Papeterie",
+      "longitude": -1.2818679,
+      "latitude": 47.09526,
+      "osm": {
+        "type": "way",
+        "id": 79287397,
+        "url": "https://www.openstreetmap.org/way/79287397",
+        "updatedAt": "2022-01-27T23:40:17Z"
+      },
+      "kind": "stationery"
+    },
+    {
+      "id": "w79288062",
+      "type": "commerce",
+      "name": "Le Christina",
+      "longitude": -1.2785748,
+      "latitude": 47.0898724,
+      "osm": {
+        "type": "way",
+        "id": 79288062,
+        "url": "https://www.openstreetmap.org/way/79288062",
+        "updatedAt": "2026-05-04T15:47:23Z"
+      },
+      "kind": "bar"
+    },
+    {
+      "id": "w79288479",
+      "type": "commerce",
+      "name": "La Brasserie de Papa",
+      "longitude": -1.2825368,
+      "latitude": 47.0860495,
+      "osm": {
+        "type": "way",
+        "id": 79288479,
+        "url": "https://www.openstreetmap.org/way/79288479",
+        "updatedAt": "2026-01-08T10:12:39Z"
+      },
+      "kind": "restaurant"
+    },
+    {
+      "id": "w136167442",
+      "type": "commerce",
+      "name": "Champion Entreprises - Pallard",
+      "longitude": -1.2852023,
+      "latitude": 47.0816187,
+      "osm": {
+        "type": "way",
+        "id": 136167442,
+        "url": "https://www.openstreetmap.org/way/136167442",
+        "updatedAt": "2022-03-31T19:46:26Z"
+      },
+      "kind": "hardware"
+    },
+    {
+      "id": "w169347140",
+      "type": "commerce",
+      "name": "Village de gîtes Henri IV",
+      "longitude": -1.277517,
+      "latitude": 47.0830966,
+      "osm": {
+        "type": "way",
+        "id": 169347140,
+        "url": "https://www.openstreetmap.org/way/169347140",
+        "updatedAt": "2019-03-04T21:26:24Z"
+      },
+      "kind": "hotel"
+    },
+    {
+      "id": "w467631304",
+      "type": "commerce",
+      "name": "Intermarché",
+      "longitude": -1.2916975,
+      "latitude": 47.0947436,
+      "osm": {
+        "type": "way",
+        "id": 467631304,
+        "url": "https://www.openstreetmap.org/way/467631304",
+        "updatedAt": "2020-12-14T17:14:34Z"
+      },
+      "kind": "gas"
     }
   ]
 }
