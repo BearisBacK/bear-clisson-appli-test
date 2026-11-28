@@ -379,6 +379,8 @@ a{color:var(--river)}
 @media (prefers-reduced-motion:reduce){.intro-cloud,.intro-text{transition-duration:.2s!important;transition-delay:0s!important}}
 /* V17 · Carte nue : aucun bouton, sauf + et − sans fond. Parcouru et reste en texte seul. */
 .navigator-page .dashboard,.navigator-page .map-tools,.navigator-page .map-status,.navigator-page .places-toggle,.navigator-page #places-panel,.navigator-page .app-nav,.navigator-page .dock-links,.navigator-page .map-header button{display:none!important}
+/* Démo : un bouton Recentrer reste visible pour revenir au suivi automatique après un toucher de l’écran. */
+.navigator-page.is-demo .map-tools{display:flex!important}.navigator-page.is-demo .map-tools #fit,.navigator-page.is-demo .map-tools #full-route{display:none!important}
 .navigator-page .instruction{display:none}
 .navigator-page.is-off .instruction,.navigator-page.is-demo .instruction{display:block;top:calc(12px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);border-radius:999px;padding:9px 16px;text-align:center;background:var(--tile);color:var(--paper);border:0;box-shadow:0 4px 14px #2F2A2630;pointer-events:none}
 .navigator-page.is-off .instruction>:not(#off-alert),.navigator-page.is-demo .instruction>:not(#demo-banner){display:none}
