@@ -43,7 +43,7 @@
     });
     const count=bears.filter(b=>caught[b.id]).length;
     const p=doc.getElementById('ours-progress');
-    if(p)p.textContent=count+' / '+bears.length+' oursons rencontrés';
+    if(p)p.textContent=count+(count===1?' ourson rencontré':' oursons rencontrés');
     const bar=doc.querySelector('.ours-meter span');
     if(bar)bar.style.width=Math.round(100*count/Math.max(1,bears.length))+'%';
   }

@@ -46,6 +46,21 @@
     B("ourson-menard","MENARD",11.73,990,47.087601,-1.281317,"MENARD (René Ménard) était un architecte nantais qui a reconstruit la belle église Notre-Dame en 1887 ! L’ancienne église du Moyen Âge avait été brûlée pendant la guerre de 1793. Pour redonner vie à ce bâtiment, Ménard a voulu suivre le rêve de Lemot : il s’est inspiré d’une célèbre église de Rome, en Italie ! Regarde son haut clocher carré (on l’appelle un campanile) et entre voir la grande charpente en bois au plafond ainsi que l’immense peinture au fond. Grâce à MENARD, même les églises de Clisson ont un air d’Italie !","reconstruite en 1887-1888, par l'architecte nantais René Ménard","sources/wikipedia/Église_Notre-Dame_de_Clisson.txt"),
     B("ourson-caillus","CAILLUS",11.91,1023,47.087369,-1.282432,"CAILLUS est un fin gourmet qui adore les bons petits plats ! Il porte le vrai surnom de Julien Cailler, le charcutier-traiteur qui cuisine juste à côté. Julien aide Bear is Back depuis le tout premier jour, alors CAILLUS a hérité d’une mission très importante à Clisson : veiller à ce que les habitants aient toujours tout ce qu’il faut pour bien se nourrir ! Regarde bien la vitrine devant toi : entre les spécialités et les bonnes odeurs qui s’échappent, CAILLUS a déjà l’eau à la bouche !",null,null),
     B("ourson-clisson","???",12.04,1040,47.086821,-1.283363,"L’OURS LÉGENDAIRE garde encore son prénom secret pour aujourd’hui… Mais c’est le tout premier de la bande, le célèbre Ours d’Olivier V de Clisson ! C’est l’ancêtre de tous les oursons que tu as rencontrés sur ton chemin. Sa grotte secrète se cache là-bas, dans le Parc Henri IV, mais il s’est baladé jusqu’ici exprès pour te dire BRAVO pour ta belle balade ! Il espère que tu as passé une superbe journée et que tu as découvert plein d’endroits qu’il adore à Clisson. Regarde autour de toi : il veille toujours sur la ville. À très bientôt !",null,null),
+    B("ourson-antonio","ANTONIO",1.67,179,47.086711,-1.278845,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-herve","HERVÉ",1.14,101,47.087319,-1.279518,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-chanson","CHANSON",0.96,82,47.087805,-1.279883,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-tivoli","TIVOLI",1.28,113,47.089328,-1.278821,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-cascada","CASCADA",0.39,36,47.093857,-1.28444,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-looxor","LOOXOR",1.45,146,47.097379,-1.269865,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-mellarium","MELLARIUM",4.04,357,47.097801,-1.265847,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-spirit","SPIRIT",1.35,126,47.088502,-1.276933,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-apollon","APOLLON",1.45,146,47.088785,-1.274969,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-beatrix","BEATRIX",11.48,939,47.086709,-1.281289,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-legendia","LEGENDIA",11.37,917,47.086851,-1.282294,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-mickael","MICKAEL",10.54,826,47.083798,-1.278325,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-molay","MOLAY",10.27,807,47.080485,-1.275492,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-morin","MORIN",11.21,906,47.083219,-1.283783,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
+    B("ourson-pepin","PEPIN",0,0,47.086135,-1.290443,"Tu as trouvé un nouvel ourson ! Son histoire arrive bientôt.",null,null),
   ]);
   const finite=(n,min,max)=>typeof n==='number'&&Number.isFinite(n)&&n>=min&&n<=max;
   const text=(s,max)=>typeof s==='string'&&s.trim().length>0&&s.trim().length<=max;
@@ -417,7 +432,7 @@
         add('p',entry?bear.indice:'Continue la balade pour le découvrir.','pokedex-story');
         list.append(li);
       });
-      el('oursons-count').textContent=Object.keys(caught).length+' / '+bears.length+' oursons rencontrés';
+      const trouves=Object.keys(caught).length;el('oursons-count').textContent=trouves+(trouves===1?' ourson rencontré':' oursons rencontrés');
       renderHistoire();
     }
 
