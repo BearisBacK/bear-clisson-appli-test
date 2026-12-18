@@ -6,7 +6,7 @@
  * - Pas d'arrêt requis : ramasser se fait en marchant normalement.
  */
 (function(root){
-  const PICK_M=25, MAX_ACCURACY_M=30, MAX_AGE_MS=15000, POLL_MS=2000, KEY='bear-miel-v2', MAX_STORED=500;
+  const PICK_M=25, MAX_ACCURACY_M=30, MAX_AGE_MS=15000, POLL_MS=2000, KEY='bear-miel-v2', MAX_STORED=3000;
   const STARTER=['miel-s1','miel-s2','miel-s3'];
   const finite=(n,min,max)=>typeof n==='number'&&Number.isFinite(n)&&n>=min&&n<=max;
 
@@ -27,14 +27,16 @@
     const ok=readFix(fix,now);
     return !!ok&&haversine(ok,drop)+ok.accuracy/2<=PICK_M;
   }
-  function dropsFrom(list){
+  function dropsFrom(list,prefix){
+    // Première boucle : miel-000… ; autres boucles : miel-<boucle>-000… (réserve commune, gouttes propres à chaque boucle).
+    const base=typeof prefix==='string'&&/^[a-z][a-z-]{0,30}$/.test(prefix)?'miel-'+prefix+'-':'miel-';
     return (Array.isArray(list)?list:[]).filter(g=>Array.isArray(g)&&g.length>=3&&finite(g[0],46.9,47.3)&&finite(g[1],-1.6,-1.0))
-      .map((g,i)=>({id:'miel-'+String(i).padStart(3,'0'),latitude:g[0],longitude:g[1],metres:g[2]}));
+      .map((g,i)=>({id:base+String(i).padStart(3,'0'),latitude:g[0],longitude:g[1],metres:g[2]}));
   }
   function loadPicked(storage){
     try{
       const v=JSON.parse(storage?.getItem(KEY)||'null');
-      const ids=Array.isArray(v?.ids)?v.ids.filter(x=>typeof x==='string'&&/^miel-\d{3}$/.test(x)):[];
+      const ids=Array.isArray(v?.ids)?v.ids.filter(x=>typeof x==='string'&&/^miel-([a-z][a-z-]{0,30}-)?\d{3}$/.test(x)):[];
       return new Set(ids.slice(-MAX_STORED));
     }catch{return new Set();}
   }
@@ -47,9 +49,9 @@
       .map(d=>({type:'Feature',properties:{id:d.id},geometry:{type:'Point',coordinates:[d.longitude,d.latitude]}}))};
   }
 
-  function attach(ui,{map,document:doc,window:win=root,storage=null,getFix=()=>win.bearRallyeFix?.()||win.bearDemoFix?.(),drops=root.BearMielGouttes?.GOUTTES}={}){
+  function attach(ui,{map,document:doc,window:win=root,storage=null,getFix=()=>win.bearRallyeFix?.()||win.bearDemoFix?.(),drops=root.BearMielGouttes?.GOUTTES,prefix=root.BearMielGouttes?.PREFIX}={}){
     const el=id=>doc.getElementById(id);
-    const list=dropsFrom(drops),picked=loadPicked(storage),byId=new Map(list.map(d=>[d.id,d]));
+    const list=dropsFrom(drops,prefix),picked=loadPicked(storage),byId=new Map(list.map(d=>[d.id,d]));
     // Réserve de départ : trois gouttes offertes au lancement, au cas où un ours serait croisé tout de suite.
     for(const id of STARTER)picked.add(id);
     const SOURCE='bear-miel';

@@ -221,6 +221,16 @@ function zoomBy(step){
 }
 function status(message,warn=false){$('guidance').textContent=message;$('guidance').classList.toggle('warn',warn);}
 function line(points){return {type:'Feature',properties:{},geometry:{type:'LineString',coordinates:points.map(p=>[p[1],p[0]])}};}
+function mielSurBoucle(){
+ const out=[],r6=x=>Math.round(x*1e6)/1e6;
+ for(let d=15;d<totalMeters;d+=30){const p=atDistance(d).point;out.push([r6(p[0]),r6(p[1]),Math.round(d)]);}
+ const bears=window.BearDecouverte?.BEARS||[];
+ for(let d=6;d<totalMeters;d+=12){
+  const p=atDistance(d).point;
+  if(bears.some(b=>metres(p,[b.latitude,b.longitude])<50))out.push([r6(p[0]),r6(p[1]),Math.round(d)]);
+ }
+ return out;
+}
 function atDistance(distance){
  const along=Math.max(0,Math.min(totalMeters,distance));
  let lo=0,hi=cumul.length-1;
@@ -654,7 +664,7 @@ const CIRCUITS={
  'garenne':{file:'./data/parcours-garenne.json',id:'garenne-lemot-2026-12-18',count:509,hash:'e4732b4727b7e790a3f2a6e0627eaa0a8f1439f03799c9e3e36cf6fd004509ef'},
  'clisson-centre':{file:'./data/parcours-clisson-centre.json',id:'clisson-centre-2026-12-18',count:1208,hash:'d725a16e66db39dd827f6c5152d3bd8e15e508970100a0956bcbf9931382847a'},
  'sevre-garenne':{file:'./data/parcours-sevre-garenne.json',id:'sevre-garenne-lemot-2026-12-18',count:1701,hash:'9c7bb295709f4c91cb708917740c3b22331025c347a04b06f9bed2903a01b59a'},
- 'rousselin':{file:'./data/parcours-rousselin.json',id:'rousselin-2026-12-18',count:2439,hash:'960b4baaea35b342f3e05b31fd3b1fb0392702f4226c3536d68c56f33c4b78d1'}
+ 'sevre-moine':{file:'./data/parcours-sevre-moine.json',id:'sevre-moine-2026-12-18',count:2713,hash:'6ff77c9c9fc72c60dba8f2b00a7e6237fa0b2fc38d0dc205f5270e99a1b9a714'}
 };
 function circuitKey(){const k=globalThis.BaladeMemoire?.loadCircuit?.();return CIRCUITS[k]?k:'clisson';}
 // Changer de circuit : seulement avant la balade (sinon le tracé enregistré ne correspondrait plus). Rechargement pour repartir proprement.
@@ -727,6 +737,9 @@ async function main(){
   map.on('zoomend',e=>{if(e.originalEvent)userZoom=map.getZoom();});
   // Coque + trace prêtes même sans réseau : ne jamais attendre le style distant pour le GPS.
   await new Promise(resolve=>map.on('load',resolve));addTrace();mapReady=true;refreshTrack();
+  // Miel : sur les boucles autres que la première, gouttes posées sur la boucle choisie (même règle que la première :
+  // une tous les 30 m, puis une tous les 12 m à moins de 50 m de chaque ours). Identifiants propres à chaque boucle.
+  if(circuitKey()!=='clisson')try{window.BearMielGouttes={GOUTTES:mielSurBoucle(),PREFIX:circuitKey()};}catch{/* Miel optionnel. */}
   window.BearPhotoSpots?.start(map,maplibregl.Marker);
   window.BearPlacesMap?.start(map,maplibregl.Marker);
   // Dézoom minimal : la trace entière tient à l'écran (vue d'ensemble), sans bouton dédié.
