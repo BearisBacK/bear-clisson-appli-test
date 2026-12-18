@@ -670,15 +670,91 @@ const CIRCUITS={
 function circuitKey(){const k=globalThis.BaladeMemoire?.loadCircuit?.();return CIRCUITS[k]?k:'clisson';}
 // Changer de circuit : seulement avant la balade (sinon le tracé enregistré ne correspondrait plus). Rechargement pour repartir proprement.
 let circuitChoiceReady=false;
+// Fiches de l'écran de choix. dplus : dénivelé positif calculé par outils/denivele-boucles.js depuis les altitudes des JSON
+// (seuil 3 m, arrondi à 5 m) ; pour « clisson », le JSON n'a pas d'altitudes : estimation enregistrée dans le fichier (149 m).
+// depart : lieu de départ repris de gpx-a-integrer/LISEZMOI.md (« Clisson » pour les deux premières boucles, départ en ville).
+const CIRCUIT_INFOS={
+ clisson:{dplus:150,dplusEstime:true,depart:'Clisson'},
+ sevre:{dplus:100,depart:'Clisson'},
+ garenne:{dplus:30,depart:'Garenne Lemot, Gétigné'},
+ 'clisson-centre':{dplus:110,depart:'Clisson centre'},
+ 'sevre-garenne':{dplus:115,depart:'Parking de la Garenne Lemot'},
+ 'sevre-moine':{dplus:170,depart:'Clisson'},
+ rousselin:{dplus:145,depart:'Gétigné, près de Rousselin'}
+};
+function baladeEnCours(){const p=loadSavedBalade();return !!(p&&(Number(p.walked)>0||p.loop));}
+const CIRCUIT_BLOQUE='Termine ou réinitialise la balade en cours avant de changer de circuit.';
+// Les libellés du menu (« Titre · 2,4 km · ≈ 40 min ») restent la source : les cartes les découpent.
+function circuitOptions(select){
+ return [...select.options].filter(o=>CIRCUITS[o.value]).map(o=>{
+  const parts=o.textContent.split(' · ').map(s=>s.trim());
+  const km=parseFloat((parts.find(s=>/km$/.test(s))||'').replace(',','.'))||0;
+  return {key:o.value,titre:parts[0],distance:parts.find(s=>/km$/.test(s))||'',duree:parts.find(s=>/^≈/.test(s))||'',km,info:CIRCUIT_INFOS[o.value]||{}};
+ }).sort((a,b)=>a.km-b.km);
+}
+// Démo d'une autre boucle : on recharge avec #demo, puis la démo démarre dès que la trace est prête.
+function demoDemandee(){
+ if(location.hash!=='#demo')return;
+ try{history.replaceState(null,'',location.pathname+location.search);}catch{/* Adresse inchangée : sans gravité. */}
+ const btn=document.getElementById('try-demo');if(!btn)return;
+ const go=()=>{if(btn.disabled)return false;const skip=document.getElementById('intro-skip');if(skip&&!document.getElementById('intro')?.hidden)skip.click();btn.click();return true;};
+ if(go())return;
+ const obs=new MutationObserver(()=>{if(go())obs.disconnect();});obs.observe(btn,{attributes:true,attributeFilter:['disabled']});
+ setTimeout(()=>obs.disconnect(),30000);
+}
+function initCircuitCards(select){
+ const box=document.getElementById('circuit-cards'),list=document.getElementById('circuit-cards-list'),msg=document.getElementById('circuit-cards-msg');
+ if(!box||!list)return;
+ const current=circuitKey();
+ const choisir=(key,demo)=>{
+  if(key!==current&&baladeEnCours()){if(msg)msg.textContent=CIRCUIT_BLOQUE;status(CIRCUIT_BLOQUE,true);return;}
+  if(key===current){
+   if(msg)msg.textContent='';
+   if(demo)document.getElementById('try-demo')?.click();
+   return;
+  }
+  globalThis.BaladeMemoire?.saveCircuit?.(key);
+  if(demo){location.hash='demo';}
+  location.reload();
+ };
+ list.replaceChildren();
+ for(const c of circuitOptions(select)){
+  const li=document.createElement('li');li.className='circuit-card'+(c.key===current?' is-current':'');li.dataset.circuit=c.key;
+  if(c.key===current)li.setAttribute('aria-current','true');
+  const h=document.createElement('h4');h.textContent=c.titre;h.id='circuit-card-'+c.key;
+  const dl=document.createElement('dl');
+  const dplus=Number.isFinite(c.info.dplus)?`${c.info.dplusEstime?'≈ ':''}${c.info.dplus} m`:'—';
+  for(const [k,v,cls] of [['Distance',c.distance,'big'],['Durée',c.duree.replace(/^≈\s*/,'≈ '),'big'],['Dénivelé +',dplus,'big'],['Départ',c.info.depart||'—','wide']]){
+   const d=document.createElement('div');d.className=cls;const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;d.append(dt,dd);dl.append(d);
+  }
+  const actions=document.createElement('div');actions.className='circuit-card-actions';
+  const pick=document.createElement('button');pick.type='button';pick.className='circuit-pick';
+  pick.textContent=c.key===current?'✓ Boucle choisie':'Choisir cette boucle';
+  pick.setAttribute('aria-label',c.key===current?`${c.titre} : boucle choisie`:`Choisir la boucle ${c.titre}`);
+  if(c.key===current)pick.setAttribute('aria-pressed','true');
+  pick.onclick=()=>choisir(c.key,false);
+  const demo=document.createElement('button');demo.type='button';demo.className='circuit-demo';demo.textContent='Démo';
+  demo.setAttribute('aria-label',`Voir la démonstration de la boucle ${c.titre}, sans GPS`);
+  demo.onclick=()=>choisir(c.key,true);
+  // Démo de la boucle déjà chargée : même règle que le bouton « Mode démo » (actif quand la trace est prête).
+  if(c.key===current){const td=document.getElementById('try-demo');if(td){demo.disabled=td.disabled;new MutationObserver(()=>{demo.disabled=td.disabled;}).observe(td,{attributes:true,attributeFilter:['disabled']});}}
+  actions.append(pick,demo);
+  li.setAttribute('aria-labelledby',h.id);li.append(h,dl,actions);list.append(li);
+ }
+ box.hidden=false;select.closest('label')?.setAttribute('hidden','');
+ // La boucle choisie est visible d'emblée (défilement horizontal seulement, la page ne bouge pas).
+ requestAnimationFrame(()=>{const cur=list.querySelector('.is-current');if(cur)list.scrollLeft=Math.max(0,list.scrollLeft+cur.getBoundingClientRect().left-list.getBoundingClientRect().left-20);});
+}
 function initCircuitChoice(){
  const select=document.getElementById('circuit-select');if(!select||circuitChoiceReady)return;
  circuitChoiceReady=true;select.value=circuitKey();
  select.onchange=()=>{
-  const p=loadSavedBalade();
-  if(p&&(Number(p.walked)>0||p.loop)){select.value=circuitKey();status('Termine ou réinitialise la balade en cours avant de changer de circuit.',true);return;}
+  if(baladeEnCours()){select.value=circuitKey();status(CIRCUIT_BLOQUE,true);return;}
   globalThis.BaladeMemoire?.saveCircuit?.(select.value);
   location.reload();
  };
+ try{initCircuitCards(select);}catch{/* Cartes indisponibles : le menu déroulant reste affiché. */}
+ demoDemandee();
 }
 async function main(){
  updateConnection();prepareOffline();

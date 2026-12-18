@@ -1,0 +1,22 @@
+/* Fichier séparé : style.css a une règle tronquée (« @keyframes miel-bump{0 », ligne 447) qui rend
+   inactif tout ce qui la suit dans ce fichier. Voir JOURNAL-VACANCES.md, questions pour Yannick. */
+/* Vacances nuit 1 · Écran de choix : une carte par boucle (triées par distance). Défilement horizontal sur téléphone. */
+.circuit-choice[hidden],.circuit-cards[hidden]{display:none}
+.circuit-cards{margin:14px 0 4px}
+.circuit-cards h3{font-size:15px;font-weight:800;margin:0 0 8px}
+.circuit-cards-msg{margin:0;font-size:13px;font-weight:700;color:#A3402A}.circuit-cards-msg:empty{display:none}
+.circuit-cards-list{list-style:none;margin:0 -20px;padding:4px 20px 10px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;overscroll-behavior-x:contain}
+.circuit-card{flex:0 0 min(82%,300px);text-align:left;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;border:1px solid #D7C7B8;border-radius:20px;background:white;padding:14px}
+.circuit-card.is-current{border:2px solid var(--tile);background:#FFF3EC;padding:13px}
+.circuit-card h4{font-family:Georgia,serif;font-size:19px;font-weight:500;line-height:1.15;margin:0;min-height:2.3em}
+.circuit-card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;margin:0}
+.circuit-card dl div{min-width:0}.circuit-card dl .wide{grid-column:1/-1}
+.circuit-card dt{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.circuit-card dd{margin:2px 0 0;font-size:16px;font-weight:800;white-space:nowrap}
+.circuit-card dl .wide dd{font-size:13px;font-weight:650;white-space:normal}
+.circuit-card-actions{display:flex;gap:8px;margin-top:auto}
+.circuit-card-actions button{min-height:48px;font-size:14px;padding:8px 12px}
+.circuit-card-actions .circuit-pick{flex:1}
+.circuit-card.is-current .circuit-pick{background:var(--tile);border-color:var(--tile);color:white}
+.circuit-card button:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+@media(min-width:850px){.circuit-cards-list{margin:0;padding:4px 0 10px;scroll-padding:0}.circuit-card{flex-basis:280px}}
