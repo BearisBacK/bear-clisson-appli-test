@@ -6,10 +6,10 @@ Tracés en attente d'intégration dans l'appli. Chaque nuit, une session automat
 |---|---|---|---|---|---|
 | `01-boucle-2km5-garenne-lemot.gpx` | Le Domaine de la Garenne Lemot | 2,5 km, D+ 24 m | Garenne Lemot, Gétigné (47.0862, -1.2735) | VisuGPX, Chopinette, 18.03.2021 — https://www.visugpx.com/AUsJPqunTp | à intégrer |
 | `02-boucle-6km-clisson-centre.gpx` | Randonnée à Clisson (château, centre, garennes) | 6,0 km | Clisson centre (47.0854, -1.2792) | VisuGPX — https://www.visugpx.com/xfaZndGqyK | à intégrer |
-| *(03, environ 8 km)* | à trouver : « La Sèvre Nantaise à partir de la Garenne Lemot » (Visorando, 8,5 km) demande un compte Visorando | — | — | https://www.visorando.com/randonnee-clisson.html | manquant |
+| `03-boucle-8km5-sevre-garenne-lemot.gpx` | La Sèvre Nantaise à partir de la Garenne Lemot (11 points d'intérêt nommés : Pont de l'Arsenal, moulins de Gaumier et Moulin Neuf, Pont de la Vallée, Villa Lemot…) | 8,5 km | Parking de la Garenne Lemot (47.0858, -1.2714) ; arrivée à 28 m du départ | Visorando — https://www.visorando.com/randonnee-la-sevre-nantaise-a-partir-de-la-garennn/ | à intégrer |
 | `04-boucle-12km-moulin-de-rousselin.gpx` | Le moulin de Rousselin (trace corrigée) | 12,2 km | Gétigné, près de Rousselin (47.0684, -1.2276) | VisuGPX, Chopinette, trace n°231 — https://www.visugpx.com/SOeBZqBXIl | à intégrer |
 
 Notes :
 - Les fichiers reprennent tous les points des GPX VisuGPX (coordonnées, altitude, heure quand elle existe). Les descriptions longues (photos, textes) ont été retirées. Distances et nombre de points vérifiés identiques à l'original.
 - Aucune boucle d'exactement 3, 5 ou 10 km n'existe au départ de Clisson sur Visorando ou VisuGPX : ce sont les plus proches.
-- Droits : traces publiées par des particuliers sur VisuGPX. Avant une diffusion publique de l'appli, vérifier que la réutilisation est permise ou demander l'accord des auteurs.
+- Droits : traces publiées par des particuliers sur VisuGPX et Visorando. Avant une diffusion publique de l'appli, vérifier que la réutilisation est permise ou demander l'accord des auteurs.

@@ -29,7 +29,7 @@ Modèle à suivre : la boucle de la Sèvre (`data/parcours-sevre.json`, clé `se
 
 - [ ] Nuit 1 — Intégrer `01-boucle-2km5-garenne-lemot.gpx` (clé `garenne`).
 - [ ] Nuit 2 — Intégrer `02-boucle-6km-clisson-centre.gpx` (clé `clisson-centre`).
-- [ ] Nuit 3 — Intégrer `04-boucle-12km-moulin-de-rousselin.gpx` (clé `rousselin`). Si un fichier `03-…` (environ 8 km) a été ajouté entre-temps, l'intégrer d'abord.
-- [ ] Nuit 4 — Écran de choix du parcours : remplacer le simple menu déroulant par des cartes de boucles (nom, distance, durée estimée à 4 km/h, dénivelé, lieu de départ), triées par distance, accessibles au clavier et lisibles sur téléphone. Garder la règle actuelle : on ne change pas de circuit pendant une balade en cours.
-- [ ] Nuit 5 — Rattrapage : terminer ce qui a échoué ou est resté incomplet. Sinon : relecture générale des quatre boucles (textes, cohérence, cache hors ligne, mode démo sur chaque boucle).
-- [ ] Nuit 6 — UX : parcourir l'appli de bout en bout sur un écran de téléphone (375 px), corriger les frictions repérées (lisibilité, tailles des boutons, messages, parcours du premier lancement), et rédiger dans le journal un bilan pour Yannick : ce qui a été fait chaque nuit, comment tester, questions en attente.
+- [ ] Nuit 3 — Intégrer `03-boucle-8km5-sevre-garenne-lemot.gpx` (clé `sevre-garenne`). Ses 11 points d'intérêt nommés (`<wpt>`) peuvent être gardés dans le JSON s'ils servent (annonces en chemin) ; sinon le noter.
+- [ ] Nuit 4 — Intégrer `04-boucle-12km-moulin-de-rousselin.gpx` (clé `rousselin`).
+- [ ] Nuit 5 — Écran de choix du parcours : remplacer le simple menu déroulant par des cartes de boucles (nom, distance, durée estimée à 4 km/h, dénivelé, lieu de départ), triées par distance, accessibles au clavier et lisibles sur téléphone. Garder la règle actuelle : on ne change pas de circuit pendant une balade en cours. Avant cela, terminer toute nuit précédente restée incomplète.
+- [ ] Nuit 6 — UX : parcourir l'appli de bout en bout sur un écran de téléphone (375 px), corriger les frictions repérées (lisibilité, tailles des boutons, messages, premier lancement, mode démo sur chaque boucle, cache hors ligne), et rédiger dans le journal un bilan pour Yannick : ce qui a été fait chaque nuit, comment tester, questions en attente.
