@@ -1,11 +1,15 @@
 # GPX à intégrer
 
-Tracés en attente d'intégration dans l'appli. Chaque nuit, une session automatique en intègre un (voir `ROADMAP.md` à la racine quand elle existera).
+Tracés en attente d'intégration dans l'appli. Chaque nuit, une session automatique en intègre un (voir `ROADMAP-VACANCES.md` à la racine).
 
-| Fichier | Boucle | Distance | Départ | Source | Statut |
+| Fichier | Boucle | Distance réelle | Départ | Source | Statut |
 |---|---|---|---|---|---|
-| `01-boucle-3km-garenne-lemot.gpx` | Le Domaine de la Garenne Lemot | 2,5 km (boucle, D+ 24 m) | Garenne Lemot, Gétigné (47.0862, -1.2735) | VisuGPX, trace de Chopinette du 18.03.2021 — https://www.visugpx.com/AUsJPqunTp | à intégrer |
+| `01-boucle-2km5-garenne-lemot.gpx` | Le Domaine de la Garenne Lemot | 2,5 km, D+ 24 m | Garenne Lemot, Gétigné (47.0862, -1.2735) | VisuGPX, Chopinette, 18.03.2021 — https://www.visugpx.com/AUsJPqunTp | à intégrer |
+| `02-boucle-6km-clisson-centre.gpx` | Randonnée à Clisson (château, centre, garennes) | 6,0 km | Clisson centre (47.0854, -1.2792) | VisuGPX — https://www.visugpx.com/xfaZndGqyK | à intégrer |
+| *(03, environ 8 km)* | à trouver : « La Sèvre Nantaise à partir de la Garenne Lemot » (Visorando, 8,5 km) demande un compte Visorando | — | — | https://www.visorando.com/randonnee-clisson.html | manquant |
+| `04-boucle-12km-moulin-de-rousselin.gpx` | Le moulin de Rousselin (trace corrigée) | 12,2 km | Gétigné, près de Rousselin (47.0684, -1.2276) | VisuGPX, Chopinette, trace n°231 — https://www.visugpx.com/SOeBZqBXIl | à intégrer |
 
 Notes :
-- Le fichier 01 reprend tous les points du GPX VisuGPX (coordonnées, altitude, heure, type de chemin) ; seule la description longue (photos, texte Wikipédia) a été retirée.
-- Droits : trace publiée par un particulier sur VisuGPX. Avant une diffusion publique de l'appli, vérifier que la réutilisation est permise ou demander l'accord de l'auteur.
+- Les fichiers reprennent tous les points des GPX VisuGPX (coordonnées, altitude, heure quand elle existe). Les descriptions longues (photos, textes) ont été retirées. Distances et nombre de points vérifiés identiques à l'original.
+- Aucune boucle d'exactement 3, 5 ou 10 km n'existe au départ de Clisson sur Visorando ou VisuGPX : ce sont les plus proches.
+- Droits : traces publiées par des particuliers sur VisuGPX. Avant une diffusion publique de l'appli, vérifier que la réutilisation est permise ou demander l'accord des auteurs.
