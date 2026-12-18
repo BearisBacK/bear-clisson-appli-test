@@ -664,7 +664,8 @@ const CIRCUITS={
  'garenne':{file:'./data/parcours-garenne.json',id:'garenne-lemot-2026-12-18',count:509,hash:'e4732b4727b7e790a3f2a6e0627eaa0a8f1439f03799c9e3e36cf6fd004509ef'},
  'clisson-centre':{file:'./data/parcours-clisson-centre.json',id:'clisson-centre-2026-12-18',count:1208,hash:'d725a16e66db39dd827f6c5152d3bd8e15e508970100a0956bcbf9931382847a'},
  'sevre-garenne':{file:'./data/parcours-sevre-garenne.json',id:'sevre-garenne-lemot-2026-12-18',count:1701,hash:'9c7bb295709f4c91cb708917740c3b22331025c347a04b06f9bed2903a01b59a'},
- 'sevre-moine':{file:'./data/parcours-sevre-moine.json',id:'sevre-moine-2026-12-18',count:2713,hash:'6ff77c9c9fc72c60dba8f2b00a7e6237fa0b2fc38d0dc205f5270e99a1b9a714'}
+ 'sevre-moine':{file:'./data/parcours-sevre-moine.json',id:'sevre-moine-2026-12-18',count:2713,hash:'6ff77c9c9fc72c60dba8f2b00a7e6237fa0b2fc38d0dc205f5270e99a1b9a714'},
+ 'rousselin':{file:'./data/parcours-rousselin.json',id:'rousselin-2026-12-18',count:2439,hash:'960b4baaea35b342f3e05b31fd3b1fb0392702f4226c3536d68c56f33c4b78d1'}
 };
 function circuitKey(){const k=globalThis.BaladeMemoire?.loadCircuit?.();return CIRCUITS[k]?k:'clisson';}
 // Changer de circuit : seulement avant la balade (sinon le tracé enregistré ne correspondrait plus). Rechargement pour repartir proprement.
