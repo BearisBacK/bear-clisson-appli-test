@@ -647,10 +647,14 @@ async function prepareOffline(){
   const registration=await navigator.serviceWorker.ready;registration.active?.postMessage({type:'CHECK_SHELL'});
  }catch{$('offline-status').textContent='Cache hors ligne indisponible. Reste connecté.';}
 }
-// Deux circuits : chacun a son fichier de trace, son empreinte et son identité. Le choix est gardé sur cet appareil.
+// Circuits : chacun a son fichier de trace, son empreinte et son identité. Le choix est gardé sur cet appareil.
 const CIRCUITS={
  clisson:{file:'./data/parcours.json',id:'clisson-2026-11-01',count:1062,hash:'bb7422b793ba4ea43ef3c7938d72764570df8ad3723b7d1d38af004166682f7d'},
- sevre:{file:'./data/parcours-sevre.json',id:'sevre-cugand-getigne-2026-11-28',count:1632,hash:'37bd94aa8a2b69e4484441a3b687c0498cec306bc7d4eb0f4e0dfcc2122d8c5a'}
+ sevre:{file:'./data/parcours-sevre.json',id:'sevre-cugand-getigne-2026-11-28',count:1632,hash:'37bd94aa8a2b69e4484441a3b687c0498cec306bc7d4eb0f4e0dfcc2122d8c5a'},
+ 'garenne':{file:'./data/parcours-garenne.json',id:'garenne-lemot-2026-12-18',count:509,hash:'e4732b4727b7e790a3f2a6e0627eaa0a8f1439f03799c9e3e36cf6fd004509ef'},
+ 'clisson-centre':{file:'./data/parcours-clisson-centre.json',id:'clisson-centre-2026-12-18',count:1208,hash:'d725a16e66db39dd827f6c5152d3bd8e15e508970100a0956bcbf9931382847a'},
+ 'sevre-garenne':{file:'./data/parcours-sevre-garenne.json',id:'sevre-garenne-lemot-2026-12-18',count:1701,hash:'9c7bb295709f4c91cb708917740c3b22331025c347a04b06f9bed2903a01b59a'},
+ 'rousselin':{file:'./data/parcours-rousselin.json',id:'rousselin-2026-12-18',count:2439,hash:'960b4baaea35b342f3e05b31fd3b1fb0392702f4226c3536d68c56f33c4b78d1'}
 };
 function circuitKey(){const k=globalThis.BaladeMemoire?.loadCircuit?.();return CIRCUITS[k]?k:'clisson';}
 // Changer de circuit : seulement avant la balade (sinon le tracé enregistré ne correspondrait plus). Rechargement pour repartir proprement.

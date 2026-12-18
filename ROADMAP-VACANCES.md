@@ -1,6 +1,6 @@
 # Feuille de route des vacances (sessions automatiques de nuit)
 
-Cible fixée par Yannick : proposer dans l'appli des boucles de randonnée d'environ 3, 5, 8 et 10 km autour de Clisson, à partir de tracés GPX existants. Une nouvelle boucle par nuit, puis une dernière nuit consacrée à l'UX.
+Cible fixée par Yannick : proposer dans l'appli des boucles de randonnée d'environ 3, 5, 8 et 10 km autour de Clisson, à partir de tracés GPX existants. Les boucles sont intégrées ; les nuits restantes servent à l'écran de choix, aux vérifications et à l'UX.
 
 ## Règles pour chaque session
 
@@ -27,9 +27,7 @@ Modèle à suivre : la boucle de la Sèvre (`data/parcours-sevre.json`, clé `se
 
 ## Planning
 
-- [ ] Nuit 1 — Intégrer `01-boucle-2km5-garenne-lemot.gpx` (clé `garenne`).
-- [ ] Nuit 2 — Intégrer `02-boucle-6km-clisson-centre.gpx` (clé `clisson-centre`).
-- [ ] Nuit 3 — Intégrer `03-boucle-8km5-sevre-garenne-lemot.gpx` (clé `sevre-garenne`). Ses 11 points d'intérêt nommés (`<wpt>`) peuvent être gardés dans le JSON s'ils servent (annonces en chemin) ; sinon le noter.
-- [ ] Nuit 4 — Intégrer `04-boucle-12km-moulin-de-rousselin.gpx` (clé `rousselin`).
-- [ ] Nuit 5 — Écran de choix du parcours : remplacer le simple menu déroulant par des cartes de boucles (nom, distance, durée estimée à 4 km/h, dénivelé, lieu de départ), triées par distance, accessibles au clavier et lisibles sur téléphone. Garder la règle actuelle : on ne change pas de circuit pendant une balade en cours. Avant cela, terminer toute nuit précédente restée incomplète.
-- [ ] Nuit 6 — UX : parcourir l'appli de bout en bout sur un écran de téléphone (375 px), corriger les frictions repérées (lisibilité, tailles des boutons, messages, premier lancement, mode démo sur chaque boucle, cache hors ligne), et rédiger dans le journal un bilan pour Yannick : ce qui a été fait chaque nuit, comment tester, questions en attente.
+- [x] Boucles intégrées le 18/12 au soir (session avec Yannick) : `garenne` (2,5 km), `clisson-centre` (6 km), `sevre-garenne` (8,5 km), `rousselin` (12 km). Points d'intérêt des GPX volontairement **non repris** : Yannick a déjà placé les siens dans l'appli. Ne pas en ajouter.
+- [ ] Écran de choix du parcours : remplacer le simple menu déroulant par des cartes de boucles (nom, distance, durée estimée à 4 km/h, dénivelé, lieu de départ), triées par distance, accessibles au clavier et lisibles sur téléphone. Garder la règle actuelle : on ne change pas de circuit pendant une balade en cours.
+- [ ] Vérifier chaque nouvelle boucle en mode démo du début à la fin (les traces ont des allers-retours sur le même chemin : s'assurer que le guidage ne saute pas de l'aller au retour). Noter les problèmes dans le journal, corriger si c'est sûr.
+- [ ] UX : parcourir l'appli de bout en bout sur un écran de téléphone (375 px), corriger les frictions repérées (lisibilité, tailles des boutons, messages, premier lancement, cache hors ligne), et rédiger dans le journal un bilan pour Yannick : ce qui a été fait, comment tester, questions en attente.
