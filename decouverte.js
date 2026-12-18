@@ -52,7 +52,7 @@
     B("ourson-tivoli","TIVOLI",1.28,113,47.089328,-1.278821,"TIVOLI veille sur le Tivoli : son histoire arrive bientôt.",null,null),
     B("ourson-cascada","CASCADA",0.39,36,47.093857,-1.28444,"CASCADA veille sur l’auberge de la Cascade : son histoire arrive bientôt.",null,null),
     B("ourson-looxor","LOOXOR",1.45,146,47.097379,-1.269865,"LOOXOR veille sur une ancienne boîte de nuit où la Team Bear is Back a passé quelques soirées dans sa jeunesse. Le bâtiment a été transformé en Hellcity : dans la salle du restaurant, tu es sur l’ancienne piste de danse !",null,null),
-    B("ourson-mellarium","MELLARIUM",4.04,357,47.097801,-1.265847,"MELLARIUM veut dire « lieu où on élève les abeilles ». Son histoire arrive bientôt.",null,null),
+    B("ourson-mellarium","MELLARIUM",4.04,357,47.097801,-1.265847,"MELLARIUM veut dire « lieu où on élève les abeilles ». C’est aussi le nom d’un muscadet que Bear is Back fait avec ses amis viticulteurs du Vallon des Perrières. Son histoire arrive bientôt.",null,null),
     B("ourson-spirit","SPIRIT",1.35,126,47.088502,-1.276933,"SPIRIT veille près de l’église de la Trinité, un monument historique de Clisson. Son histoire arrive bientôt.",null,null),
     B("ourson-apollon","APOLLON",1.45,146,47.088785,-1.274969,"APOLLON est le frère de Diane. Il veille dans le pavillon de chasse !",null,null),
     B("ourson-beatrix","BEATRIX",11.48,939,47.086709,-1.281289,"BEATRIX est la fille d’Olivier V de Clisson. Son histoire arrive bientôt.",null,null),
