@@ -10,6 +10,7 @@ Cible fixée par Yannick : proposer dans l'appli des boucles de randonnée d'env
 4. Avant de committer : `node --check` sur chaque fichier JS modifié, et un test Node qui recalcule l'empreinte SHA-256 et le nombre de points de chaque fichier `data/parcours*.json` et les compare à `CIRCUITS` dans `navigation.js`.
 5. Si une décision revient à Yannick (choix de tracé, texte, droit d'auteur, design important), ne pas trancher : l'écrire dans la section « Questions pour Yannick » du journal et passer à la suite.
 6. En fin de session : cocher la tâche ici, ajouter une entrée datée au journal (ce qui a été fait, ce qui reste, comment tester), committer avec un message clair (`Vacances nuit N : …`) et pousser `vacances`.
+8. **Miel : ne jamais toucher à ses règles** (ramassage, stockage `bear-miel-v2`, gouttes gardées ou remises, compteur), consigne de Yannick du 19/12. Signaler un bug de miel dans le journal sans le corriger.
 7. Les sessions ne peuvent pas télécharger de GPX : n'utiliser que les fichiers déjà présents dans `gpx-a-integrer/`.
 
 ## Recette pour intégrer une boucle
