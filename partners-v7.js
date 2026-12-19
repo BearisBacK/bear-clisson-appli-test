@@ -26,7 +26,7 @@
  el('partners-close').onclick=()=>partners.close();
  window.addEventListener('popstate',event=>{restoring=true;show(event.state?.bearPage||'home');restoring=false;});
  // Les entrées directes de la couverture rejoignent aussi l’historique local.
- for(const id of ['enter','preview','try-demo'])el(id).addEventListener('click',()=>{if(!navigating&&page==='home')mark('route');});
+ for(const id of ['enter','try-demo'])el(id).addEventListener('click',()=>{if(!navigating&&page==='home')mark('route');});
  el('home').addEventListener('click',()=>{if(!navigating&&page!=='home')mark('home');});
  el('partners-route').onclick=()=>show('route');
  for(const [dialog,name] of [[partners,'partners'],[el('rallye'),'book']]){

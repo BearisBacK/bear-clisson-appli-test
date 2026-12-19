@@ -20,3 +20,6 @@
 .circuit-card.is-current .circuit-pick{background:var(--tile);border-color:var(--tile);color:white}
 .circuit-card button:focus-visible{outline:3px solid var(--river);outline-offset:2px}
 @media(min-width:850px){.circuit-cards-list{margin:0;padding:4px 0 10px;scroll-padding:0}.circuit-card{flex-basis:280px}}
+
+/* « Choisir le parcours » retiré (doublon de « Partir à l’aventure ») : « Mode démo » prend toute la largeur. */
+#welcome .cover-actions>div{grid-template-columns:1fr}
