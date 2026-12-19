@@ -670,6 +670,7 @@ const CIRCUITS={
 function circuitKey(){const k=globalThis.BaladeMemoire?.loadCircuit?.();return CIRCUITS[k]?k:'clisson';}
 // Changer de circuit : seulement avant la balade (sinon le tracé enregistré ne correspondrait plus). Rechargement pour repartir proprement.
 let circuitChoiceReady=false;
+// Fiches de l'écran de choix (un seul bouton de démo sur l'accueil : « Voir le parcours », sous les cartes, consigne de Yannick du 19/12).
 // Fiches de l'écran de choix. dplus : dénivelé positif calculé par outils/denivele-boucles.js depuis les altitudes des JSON
 // (seuil 3 m, arrondi à 5 m) ; pour « clisson », le JSON n'a pas d'altitudes : estimation enregistrée dans le fichier (149 m).
 // depart : lieu de départ repris de gpx-a-integrer/LISEZMOI.md (« Clisson » pour les deux premières boucles, départ en ville).
@@ -692,29 +693,14 @@ function circuitOptions(select){
   return {key:o.value,titre:parts[0],distance:parts.find(s=>/km$/.test(s))||'',duree:parts.find(s=>/^≈/.test(s))||'',km,info:CIRCUIT_INFOS[o.value]||{}};
  }).sort((a,b)=>a.km-b.km);
 }
-// Démo d'une autre boucle : on recharge avec #demo, puis la démo démarre dès que la trace est prête.
-function demoDemandee(){
- if(location.hash!=='#demo')return;
- try{history.replaceState(null,'',location.pathname+location.search);}catch{/* Adresse inchangée : sans gravité. */}
- const btn=document.getElementById('try-demo');if(!btn)return;
- const go=()=>{if(btn.disabled)return false;const skip=document.getElementById('intro-skip');if(skip&&!document.getElementById('intro')?.hidden)skip.click();btn.click();return true;};
- if(go())return;
- const obs=new MutationObserver(()=>{if(go())obs.disconnect();});obs.observe(btn,{attributes:true,attributeFilter:['disabled']});
- setTimeout(()=>obs.disconnect(),30000);
-}
 function initCircuitCards(select){
  const box=document.getElementById('circuit-cards'),list=document.getElementById('circuit-cards-list'),msg=document.getElementById('circuit-cards-msg');
  if(!box||!list)return;
  const current=circuitKey();
- const choisir=(key,demo)=>{
-  if(key!==current&&baladeEnCours()){if(msg)msg.textContent=CIRCUIT_BLOQUE;status(CIRCUIT_BLOQUE,true);return;}
-  if(key===current){
-   if(msg)msg.textContent='';
-   if(demo)document.getElementById('try-demo')?.click();
-   return;
-  }
+ const choisir=key=>{
+  if(key===current){if(msg)msg.textContent='';return;}
+  if(baladeEnCours()){if(msg)msg.textContent=CIRCUIT_BLOQUE;status(CIRCUIT_BLOQUE,true);return;}
   globalThis.BaladeMemoire?.saveCircuit?.(key);
-  if(demo){location.hash='demo';}
   location.reload();
  };
  list.replaceChildren();
@@ -732,13 +718,8 @@ function initCircuitCards(select){
   pick.textContent=c.key===current?'✓ Boucle choisie':'Choisir cette boucle';
   pick.setAttribute('aria-label',c.key===current?`${c.titre} : boucle choisie`:`Choisir la boucle ${c.titre}`);
   if(c.key===current)pick.setAttribute('aria-pressed','true');
-  pick.onclick=()=>choisir(c.key,false);
-  const demo=document.createElement('button');demo.type='button';demo.className='circuit-demo';demo.textContent='Démo';
-  demo.setAttribute('aria-label',`Voir la démonstration de la boucle ${c.titre}, sans GPS`);
-  demo.onclick=()=>choisir(c.key,true);
-  // Démo de la boucle déjà chargée : même règle que le bouton « Mode démo » (actif quand la trace est prête).
-  if(c.key===current){const td=document.getElementById('try-demo');if(td){demo.disabled=td.disabled;new MutationObserver(()=>{demo.disabled=td.disabled;}).observe(td,{attributes:true,attributeFilter:['disabled']});}}
-  actions.append(pick,demo);
+  pick.onclick=()=>choisir(c.key);
+  actions.append(pick);
   li.setAttribute('aria-labelledby',h.id);li.append(h,dl,actions);list.append(li);
  }
  box.hidden=false;select.closest('label')?.setAttribute('hidden','');
@@ -754,7 +735,6 @@ function initCircuitChoice(){
   location.reload();
  };
  try{initCircuitCards(select);}catch{/* Cartes indisponibles : le menu déroulant reste affiché. */}
- demoDemandee();
 }
 async function main(){
  updateConnection();prepareOffline();

@@ -9,12 +9,14 @@ Une entrée par nuit. Branche `vacances` uniquement ; `main` et le site en ligne
 3. **Lieux de départ affichés sur les cartes** : repris de `gpx-a-integrer/LISEZMOI.md` ; pour `clisson` et `sevre` (pas dans ce tableau), j'ai mis simplement « Clisson ». Tu voudras peut-être un repère plus précis (parking, place…).
 4. **Ordre sur l'accueil** : les cartes sont sous le bouton « Partir à l'aventure » (place de l'ancien menu). Les mettre au-dessus du bouton serait plus logique (on choisit, puis on part), mais c'est un choix de mise en page : je n'ai pas bougé le bouton.
 5. **Miel (réflexion en cours, ne rien modifier).** Aujourd'hui, les gouttes ramassées sont gardées pour toujours (`bear-miel-v2` ne stocke que leurs identifiants) : une goutte ramassée ne réapparaît jamais, donc refaire la même boucle ne rapporte plus de miel. Yannick hésite à les remettre sur le parcours. Les sessions de nuit ne touchent pas au miel. Consigne confirmée par Yannick le 19/12 : « ne touche pas aux règles du miel » (ajoutée aux règles de ROADMAP-VACANCES.md).
-6. **« Mode démo » en double** : depuis les cartes, le bouton « Démo » de la boucle choisie fait la même chose que le gros bouton « Mode démo » sous les cartes. Garder les deux ou retirer l'un ? Pas tranché.
+6. ~~« Mode démo » en double~~ : **réglé le 19/12**, voir plus bas.
 
 ## 19 décembre, midi — retour de Yannick (session en direct)
 
 - Yannick : « le bouton Choisir le parcours ne sert à rien, il fait la même chose que Partir à l'aventure ». **Retiré** (`index.html`, `interface-v7.js`, `partners-v7.js`) ; « Mode démo » prend toute la largeur (`choix-boucles.css`). `VERSION` de `sw.js` → `-17-carte-50-sans-choisir-parcours`. Les 7 circuits se chargent, démo OK, aucune erreur JS.
 - Remarque : les captures d'écran de Yannick montrent le site en ligne (`main`) avec l'ancien menu : les cartes de la nuit 1 ne sont que sur la branche `vacances`.
+
+- Yannick : « je ne veux qu'un seul bouton, il s'appellera Voir le parcours ». Les boutons « Démo » des cartes sont retirés ; le bouton sous les cartes (`#try-demo`) s'appelle **« Voir le parcours »** et lance la démonstration de la boucle choisie. Pour voir une autre boucle : la choisir sur sa carte, puis « Voir le parcours ». Le lancement automatique par `#demo` est supprimé. `VERSION` → `-17-carte-51-voir-le-parcours`. Tests : 7 circuits OK, démo OK, aucune erreur JS.
 
 ## Nuit 1 — samedi 19 décembre 2026 (≈ 01 h, heure de Paris)
 
