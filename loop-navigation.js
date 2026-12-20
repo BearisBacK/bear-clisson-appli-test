@@ -51,7 +51,11 @@
   // Une reprise après détour ne fait jamais reculer l'avancement sur le tracé.
   const unwrapped=projection.reacquired&&raw<state.unwrapped?state.unwrapped:raw;
   const travelled=Math.max(0,Math.min(route.total,unwrapped));
-  const atReturn=unwrapped>=route.total&&Math.abs(delta(projection.along,state.entry.along,route.total))<=25;
+  // Boucle pas tout à fait fermée (dernier point à plus de 15 m du premier, ex. sevre-garenne : 27,7 m) :
+  // l'écart n'est pas sur le tracé, on tolère donc d'arriver jusqu'à (écart − 15 m) avant la fin.
+  // Boucles fermées à 15 m près (clisson, sevre, garenne…) : comportement inchangé (tolérance 0).
+  const seamSlack=Math.max(0,(route.seamGap||0)-15);
+  const atReturn=unwrapped>=route.total-seamSlack&&Math.abs(delta(projection.along,state.entry.along,route.total))<=25;
   const returnSince=atReturn?(state.returnSince!=null&&timestamp-state.previous.timestamp<=15000?state.returnSince:timestamp):null;
   const complete=state.complete||(returnSince!=null&&timestamp-returnSince>=3000);
   return {...state,unwrapped,returnSince,previous:{...projection,timestamp},travelled:state.complete?route.total:travelled,remaining:state.complete?0:route.total-travelled,complete,direction};
