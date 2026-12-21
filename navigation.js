@@ -722,6 +722,8 @@ function initCircuitCards(select){
   actions.append(pick);
   li.setAttribute('aria-labelledby',h.id);li.append(h,dl,actions);list.append(li);
  }
+ // Nuit 4 : indique qu'il y a d'autres boucles à faire glisser (les cartes suivantes sont coupées sur téléphone).
+ {const h=document.getElementById('circuit-cards-title'),n=list.children.length;if(h&&n>1&&!box.querySelector('.circuit-cards-hint')){const s=document.createElement('p');s.className='circuit-cards-hint';s.textContent=`${n} boucles · fais glisser pour les voir →`;h.after(s);}}
  box.hidden=false;select.closest('label')?.setAttribute('hidden','');
  // La boucle choisie est visible d'emblée (défilement horizontal seulement, la page ne bouge pas).
  requestAnimationFrame(()=>{const cur=list.querySelector('.is-current');if(cur)list.scrollLeft=Math.max(0,list.scrollLeft+cur.getBoundingClientRect().left-list.getBoundingClientRect().left-20);});
