@@ -59,6 +59,19 @@ function overlaps(route){
   return out.filter(o=>o.to-o.from>=20);
 }
 
+function spurs(route){
+  // Petits allers-retours (épingles, détour vers un point de vue) : le tracé revient à moins de 15 m
+  // de lui-même après 40 à 150 m. Un GPS médiocre peut les « couper » : la progression avance alors
+  // d'un coup de la longueur du détour, puis attend que le marcheur la rattrape (aucun recul).
+  const out=[];
+  for(let d=0;d<=route.total;d+=10){
+    const p=atDistance(route,d);let best=null;
+    for(let e=d+40;e<=Math.min(route.total,d+150);e+=5){const g=metres(p,atDistance(route,e));if(g<15&&(!best||e>best))best=e;}
+    if(best!==null){const last=out[out.length-1];if(last&&d<=last.to+20){last.to=Math.max(last.to,best);}else out.push({from:d,to:best});}
+  }
+  return out;
+}
+
 function simulateWalk(route,{sigma=3,accuracy=8,speed=1.3,seed=1,stopAtEnd=false}={}){
   const r=rng(seed);
   let matched=null,session=null,entry=null,walkedSinceAnchor=0,counted=null;
@@ -133,12 +146,17 @@ for(const key of keys){
   console.log(`- départ ↔ arrivée : ${route.seamGap.toFixed(1)} m${route.seamGap>30?' ⚠ pas une boucle fermée':''}`);
   const ov=overlaps(route);
   console.log(`- tronçons parcourus deux fois : ${ov.length?ov.map(o=>`${fmt(o.from)}–${fmt(o.to)} (repassé vers ${fmt(o.other)})`).join(' ; '):'aucun'}`);
+  const sp=spurs(route);
+  console.log(`- petits allers-retours (40 à 150 m) : ${sp.length?sp.map(o=>`${fmt(o.from)}–${fmt(o.to)}`).join(' ; '):'aucun'}`);
   for(const [label,opt] of [['GPS bon (σ 3 m, précision 8 m)',{sigma:3,accuracy:8,seed:1}],['GPS moyen (σ 7 m, précision 15 m)',{sigma:7,accuracy:15,seed:2}]]){
     const s=simulateWalk(route,opt);
     const bad=s.completeAt===null||s.turnJump||s.maxJump>60;
-    if(bad)problems++;
+    // Un écart passager dans un petit aller-retour (voir spurs) n'est pas un saut de l'aller au retour.
+    const inSpur=s.turnJump&&sp.some(o=>s.turnJump.at>=o.from-20&&s.turnJump.at<=o.to+20);
+    if(inSpur){s.spurSkip=s.turnJump;s.turnJump=null;}
+    if(bad&&!(inSpur&&s.completeAt!==null&&s.maxJump<=60))problems++;
     console.log(`- marche simulée, ${label} : ${s.fixes} mesures, ${s.ambiguous} ambiguës, ${s.outside} hors trace ; sens ${s.direction>0?'de la flèche':s.direction<0?'CONTRAIRE':'non détecté'} ; plus grand saut +${s.maxJump.toFixed(1)} m / −${s.maxBack.toFixed(1)} m ; `+
-      `saut aller→retour : ${s.turnJump?`OUI (écart ${Math.round(s.turnJump.err)} m vers ${fmt(s.turnJump.at)})`:'non'} ; arrivée : ${s.completeAt!==null?'détectée':'NON détectée'} (parcouru ${fmt(s.lastTravelled)})`);
+      `saut aller→retour : ${s.spurSkip?`non (petit aller-retour coupé : avance passagère de ${Math.round(s.spurSkip.err)} m vers ${fmt(s.spurSkip.at)})`:s.turnJump?`OUI (écart ${Math.round(s.turnJump.err)} m vers ${fmt(s.turnJump.at)})`:'non'} ; arrivée : ${s.completeAt!==null?'détectée':'NON détectée'} (parcouru ${fmt(s.lastTravelled)})`);
   }
   // Arrêt pile sur le dernier point du tracé (sans rejoindre le premier) : l'arrivée doit quand même être fêtée.
   let stops=0;const N=10;
