@@ -35,6 +35,6 @@ Sessions de nuit, du 19 au 25 décembre 2026 (une tâche par nuit, dans l'ordre)
 - [x] Nuit 2 — Démo complète, du départ à l'arrivée, des boucles `garenne`, `clisson-centre` et `sevre-garenne` (navigateur sans écran, vitesse de démo accélérée si possible). Vérifier : progression jusqu'à l'arrivée, pas de saut de l'aller au retour sur les allers-retours, ours attrapables là où ils sont, miel ramassé. Corriger si c'est sûr, sinon noter.
 - [x] Nuit 3 — Même vérification pour `sevre-moine`, `rousselin`, `sevre` et `clisson` (la première boucle ne doit pas avoir changé de comportement).
 - [x] Nuit 4 — UX, partie 1 : accueil et choix de la boucle sur un écran de 375 px (lisibilité, tailles des boutons, textes, premier lancement).
-- [ ] Nuit 5 — UX, partie 2 : écran de carte pendant la balade, carnet, photos, fin de balade, sur 375 px.
+- [x] Nuit 5 — UX, partie 2 : écran de carte pendant la balade, carnet, photos, fin de balade, sur 375 px.
 - [ ] Nuit 6 — Rattrapage de ce qui est resté incomplet ; puis vérification du hors ligne (sw.js : tous les fichiers nécessaires dans SHELL, VERSION changée) et du mode démo sur chaque boucle.
 - [ ] Nuit 7 — Bilan pour Yannick en tête de `JOURNAL-VACANCES.md` : ce qui a été fait chaque nuit, comment tester sur le téléphone, ce qu'il faut vérifier sur le terrain, questions en attente. Pas de nouveau changement de code cette nuit-là, sauf correction d'un bug évident introduit pendant la semaine.

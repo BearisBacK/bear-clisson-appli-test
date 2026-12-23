@@ -202,7 +202,7 @@ function finishBalade(){
  balade=null;loopSession=null;track=[];walked=0;walkedSinceAnchor=0;countedFix=null;reanchorPending=false;autoPaused=false;pauseSheetOpen=false;stillRef=null;moveFix=null;moveCourse=null;lastWalkAt=0;
  refreshTrack();
  const when=new Date(summary.startedAt).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
- $('end-summary').textContent=`${fmtKm(summary.walked)} parcourus · ${summary.points} points · démarrée le ${when} · identifiant ${summary.id}`;
+ $('end-summary').textContent=`${fmtKm(summary.walked)} parcourus · ${summary.points} point${summary.points>1?'s':''} · démarrée le ${when} · identifiant ${summary.id}`;
  const sheet=$('end-sheet');
  if(!sheet.open){try{sheet.showModal();}catch{sheet.setAttribute('open','');}}
 }
