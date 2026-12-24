@@ -23,6 +23,8 @@ Une entrée par nuit. Branche `vacances` uniquement ; `main` et le site en ligne
 16. **« Prochain repère » : à revoir avant de corriger la question 1.** Aujourd'hui il est invisible (son style est après la ligne cassée de `style.css` ; sans style, il se retrouve sous l'en-tête de la carte). Si la question 1 est corrigée, il apparaîtra au-dessus de « Pause ». Mais il calcule la distance avec le kilomètre de chaque ours **sur la première boucle** (`km` des ours) : sur les 6 autres boucles, « Prochain repère : X, dans 1,2 km » serait faux. À régler en même temps (le cacher hors `clisson`, ou calculer la distance sur la boucle choisie) : je n'ai touché ni aux ours ni à ce calcul.
 17. **Boutons + et − sans fond** (style V17 « carte nue », non modifié) : sur la carte chargée, ils peuvent se perdre parmi les repères et les étiquettes (« DÉPART » passe parfois juste derrière le −). À regarder sur le téléphone.
 
+18. **Fichiers non mis en cache, volontairement laissés de côté (constat nuit 6, rien changé).** `replay.html` (outil de relecture d'une balade) et les icônes de `assets/balade-a-clisson/` ne sont pas dans la liste hors ligne de `sw.js` ; l'appli ne les demande jamais pendant une balade. Si `replay.html` doit marcher hors ligne sur le téléphone, il faudra l'ajouter (et `data/parcours.json`, déjà en cache, lui suffit). Les icônes de `assets/balade-a-clisson/` ne sont utilisées nulle part : à garder ou supprimer, à toi de voir.
+
 ## 19 décembre, midi — retour de Yannick (session en direct)
 
 - Yannick : « le bouton Choisir le parcours ne sert à rien, il fait la même chose que Partir à l'aventure ». **Retiré** (`index.html`, `interface-v7.js`, `partners-v7.js`) ; « Mode démo » prend toute la largeur (`choix-boucles.css`). `VERSION` de `sw.js` → `-17-carte-50-sans-choisir-parcours`. Les 7 circuits se chargent, démo OK, aucune erreur JS.
@@ -136,3 +138,23 @@ Une entrée par nuit. Branche `vacances` uniquement ; `main` et le site en ligne
 **Tester sur le téléphone** : fermer et rouvrir l'appli (nouvelle version du cache). Lancer « Voir le parcours » : le bandeau orange « DÉMONSTRATION · ×10 · GPS INACTIF » doit être visible sous l'en-tête, et « ➤ Recentrer » sous les boutons + et −. Toucher « Pause » : le panneau CARNET / REPRENDRE / TERMINER s'ouvre en bas ; toucher CARNET, puis l'onglet « COMMERÇANTS » (mot entier). Sur le terrain, en t'écartant du chemin, l'alerte « Rejoins le point de départ » doit apparaître sous l'en-tête.
 
 **Nuit suivante (Nuit 6)** : rattrapage, puis vérification du hors ligne (`sw.js` : fichiers dans `SHELL`, `VERSION`) et du mode démo sur chaque boucle.
+
+## Nuit 6 — jeudi 24 décembre 2026 (≈ 01 h 50 – 02 h 15, heure de Paris)
+
+**Rattrapage** : rien d'incomplet d'après les entrées des nuits 1 à 5.
+
+**Fait : vérification du hors ligne et de la démo sur chaque boucle.**
+- **Bug corrigé : logo cassé hors ligne.** Le logo détouré (`assets/brand/logo-detoure.png`), affiché sur l'accueil et dans le bouton « maison » en haut de la carte, n'était pas dans la liste `SHELL` de `sw.js` (oubli depuis la V16, présent aussi sur le site en ligne). Sans réseau, il apparaissait comme une image cassée sur les 7 boucles. Ajouté à `SHELL` (314 Ko de plus dans le cache). `VERSION` de `sw.js` → `-17-carte-55-hors-ligne-logo`.
+- **Tous les autres fichiers sont bien en cache.** Relevé de tous les fichiers locaux réellement demandés par l'appli (accueil, chargement des 7 boucles, démo, `timeline.html`, `carnet.html`, `aventures.html`) : plus aucun manque, et aucune entrée de `SHELL` introuvable sur le disque (sinon l'installation du cache échouerait en entier).
+- **Vrai test sans réseau** (Chrome sans écran 390×844, service worker actif, cache installé, réseau coupé) : les 7 boucles se rechargent, la bonne carte de boucle est mise en avant, la distance totale s'affiche, « Voir le parcours » lance la démo, aucune image locale cassée, aucune erreur JS ; `timeline.html`, `carnet.html` et `aventures.html` s'ouvrent aussi hors ligne. Seules les tuiles de carte manquent (elles ne sont jamais mises en cache, voulu).
+- **Démo sur chaque boucle, en ligne** : sur les 7 boucles, « Voir le parcours » démarre et avance (0,42 km après 30 s de démo, « restant » qui diminue d'autant), aucune erreur JS. Les démos complètes jusqu'à l'arrivée avaient été faites nuits 2 et 3 ; depuis, seuls des styles et un pluriel ont changé, rien dans le calcul de position.
+- Nouvel outil `outils/verif-hors-ligne.js` (non chargé par l'appli) : à relancer après chaque ajout de fichier à l'appli, il dit ce qui manque dans `SHELL`.
+- Aucun fichier `data/` modifié, aucun ours, point d'intérêt, photo ou texte d'histoire ajouté ; miel non touché.
+
+**Tests** : `node --check sw.js outils/verif-hors-ligne.js` ; empreinte, identifiant et nombre de points des 7 fichiers `data/parcours*.json` conformes à `CIRCUITS` ; les 7 circuits se chargent dans Chrome 390×844 (clé dans `bear-circuit-v1` puis rechargement), `#try-demo` lance la démo sur chacun, aucune erreur JS ; `node outils/verif-hors-ligne.js` : TOUT OK.
+
+**Reste** : rien d'incomplet ; question 18 (fichiers volontairement hors cache).
+
+**Tester sur le téléphone** : ouvrir l'appli en ligne une fois, attendre quelques secondes (ou fermer et rouvrir pour prendre la nouvelle version du cache), puis passer en mode avion et rouvrir l'appli : le logo doit s'afficher sur l'accueil et dans le bouton en haut à gauche de la carte, chaque boucle doit se choisir et « Voir le parcours » démarrer (fond de carte vide, c'est normal sans réseau).
+
+**Nuit suivante (Nuit 7)** : bilan pour Yannick en tête de ce journal, sans nouveau changement de code.
