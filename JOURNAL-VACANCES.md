@@ -2,6 +2,57 @@
 
 Une entrée par nuit. Branche `vacances` uniquement ; `main` et le site en ligne ne changent pas.
 
+## Bilan pour Yannick (nuit 7, 25 décembre 2026)
+
+Bon retour ! Tout ce qui suit est **sur la branche `vacances` seulement** : le site en ligne (GitHub Pages, servi depuis `main`) n'a pas bougé. Rien n'a été fusionné. Aucun ours, point d'intérêt, spot photo ni texte d'histoire n'a été ajouté ou modifié ; aucun fichier `data/` n'a changé ; les règles du miel n'ont pas été touchées.
+
+### Ce qui a été fait, nuit par nuit
+
+| Nuit | Date | Résultat |
+|---|---|---|
+| 1 | 19/12 | Accueil : le menu « Circuit » devient des **cartes de boucles** (nom, distance, durée, dénivelé, départ), triées par distance, au clavier et au doigt. Puis, avec toi à midi : retrait de « Choisir le parcours », un seul bouton **« Voir le parcours »** sous les cartes. |
+| 2 | 20/12 | Démo complète de `garenne`, `clisson-centre`, `sevre-garenne` + marche GPS simulée. **Bug corrigé** : arrivée presque jamais fêtée sur « La Sèvre depuis la Garenne » (trace ouverte de 27,7 m) ; les autres boucles sont inchangées. |
+| 3 | 21/12 | Même vérification pour `sevre-moine`, `rousselin`, `sevre`, `clisson`. **La première boucle se comporte exactement comme sur le site en ligne** (19 000 positions comparées, 0 différence). Aucun code de l'appli modifié. |
+| 4 | 22/12 | Accueil sur 375 px : la pastille « AVENTURE À CLISSON » n'est plus cachée par le compteur 🍯, l'intro passe au-dessus du compteur, cartes lisibles jusqu'à 320 px, ligne « 7 boucles · fais glisser pour les voir → ». |
+| 5 | 23/12 | Carte en balade sur 375 px : bandeau DÉMONSTRATION et **alerte hors trace** (« Rejoins le point de départ ») ne sont plus cachés sous l'en-tête, « Recentrer » ne couvre plus +, PAUSE en bas d'écran (CARNET de nouveau touchable), onglet « COMMERÇANTS » entier, « 1 point » au singulier. |
+| 6 | 24/12 | Hors ligne vérifié sur les 7 boucles, réseau coupé. **Bug corrigé** : logo détouré absent du cache (image cassée en mode avion ; le bug existe aussi sur le site en ligne). |
+| 7 | 25/12 | Ce bilan. Tous les contrôles relancés : OK. Aucun changement de code. |
+
+Fichiers de l'appli modifiés dans la semaine : `index.html`, `navigation.js`, `loop-navigation.js` (6 lignes, arrivée sur boucle ouverte), `interface-v7.js`, `partners-v7.js`, `sw.js` (version de cache `-17-carte-55-hors-ligne-logo`), nouveau `choix-boucles.css`. Outils de vérification (jamais chargés par l'appli) dans `outils/` : `verif-boucles.js`, `demo-complete.js`, `ux-accueil.js`, `ux-balade.js`, `verif-hors-ligne.js`, `denivele-boucles.js`.
+
+### Comment tester sur le téléphone
+
+Le site en ligne montre encore l'ancienne version (`main`). Pour voir la branche `vacances` :
+1. Sur l'ordinateur : `git checkout vacances`, puis `python3 -m http.server 8000` dans le dossier de l'appli.
+2. Sur le téléphone (même Wi-Fi) : ouvrir `http://<adresse-de-l-ordinateur>:8000/`. Le GPS du navigateur exige en général une adresse `https` ou `localhost` : sur le Wi-Fi local, la démo et l'accueil marchent, le vrai GPS peut être refusé. Pour la vraie balade, le plus simple est de publier `vacances` quand tu l'auras validée (ou une copie de test sur GitHub Pages).
+3. Si une ancienne version s'affiche : fermer et rouvrir l'appli (mise à jour du cache hors ligne).
+
+À regarder, dans l'ordre (5 minutes) :
+- **Accueil** : pastille « AVENTURE À CLISSON » entière ; descendre jusqu'à « Choisis ta boucle » ; faire glisser les 7 cartes ; toucher « Choisir cette boucle » sur une autre (rechargement, carte en terre cuite).
+- **« Voir le parcours »** : bandeau orange « DÉMONSTRATION · ×10 · GPS INACTIF » visible sous l'en-tête, « ➤ Recentrer » sous + et −. ⚠ La démo ramasse le miel de la boucle pour de bon (question 7) : ne pas la lancer juste avant une vraie balade sur la même boucle.
+- **Pause** : le panneau s'ouvre en bas ; CARNET touchable ; onglet COMMERÇANTS entier.
+- **Mode avion** (après une ouverture en ligne) : logo visible, chaque boucle se choisit, la démo démarre (fond de carte vide, normal).
+
+### À vérifier sur le terrain
+
+- **Arrivée** : en revenant au départ, l'écran « ARRIVÉE » doit venir en quelques secondes. Sur « La Sèvre depuis la Garenne », il doit venir au parking d'arrivée sans revenir au point exact. Sur les autres boucles, si rien ne vient, faire quelques mètres de plus (question 9).
+- **Alerte hors trace** : en t'écartant du chemin, « Rejoins le point de départ » doit s'afficher sous l'en-tête (elle était invisible avant la nuit 5).
+- **Ours à l'écart du tracé** sur les nouvelles boucles (question 8) : voir s'il faut vraiment quitter le chemin pour VALENTIN, HERVÉ, ANTONIO, ÉCHO, FOULON…
+- **Compteur « restant »** : petit bond de 70–80 m dans certains détours avec un GPS médiocre (question 10), sans gravité a priori.
+- **Boutons + et −** lisibles sur la carte (question 17).
+
+### Questions en attente (détail dans la section suivante)
+
+Les plus importantes d'abord :
+1. **Q1 + Q16 — `style.css` cassé depuis la V17.17** : une règle tronquée ligne 447 empêche tout le bas de la feuille de style de s'appliquer. À corriger ensemble avec « Prochain repère », qui deviendrait visible mais donnerait des distances fausses hors de la première boucle.
+2. **Q5 + Q7 — Miel et démo** : la démo vide le miel de la boucle et peut faire entrer des ours dans le carnet. Rien touché (consigne miel).
+3. **Q4 + Q11 — Ordre de l'accueil** : sur un petit téléphone, les cartes de boucles sont sous la ligne de flottaison ; on peut partir sans savoir qu'on peut choisir.
+4. **Q9 — Arrivée** : une petite tolérance commune réglerait les 4 boucles concernées mais modifierait `clisson`.
+5. **Q8 — Ours à l'écart** des nouvelles boucles (19 à 52 m).
+6. Plus légères : Q2 (dénivelé de `clisson`), Q3 (lieux de départ), Q10 (détours coupés), Q12 et Q13 (choix réversibles de mise en page), Q14 et Q15 (écran de fin), Q17 (boutons + et −), Q18 (fichiers hors cache).
+
+**Fin des sessions de nuit** : le planning est terminé. La tâche planifiée peut être supprimée (elle s'arrête d'elle-même après le 25/12).
+
 ## Questions pour Yannick
 
 1. **Feuille de style : bug ancien trouvé (non corrigé).** Dans `style.css`, ligne 447, une règle est tronquée (`@keyframes miel-bump{0` sans fin, doublon cassé du bloc « Compteur de gouttes de miel », depuis la V17.17 du 17/11). Résultat : **tout ce qui suit dans `style.css` n'est jamais appliqué** — « Prochain repère » en bas d'écran, cartes des photos de spots, galerie de plusieurs photos, boutons de sauvegarde du carnet, style du menu « Circuit ». Corriger (supprimer les lignes 443 à 447, le bloc correct est juste en dessous) activerait d'un coup ces styles que tu n'as peut-être jamais vus sur le téléphone : je ne l'ai pas fait seul. À décider ; la nuit 5 (UX carte/carnet/photos) peut s'en charger si tu es d'accord. En attendant, le style des cartes de boucles est dans un fichier à part, `choix-boucles.css`.
@@ -158,3 +209,15 @@ Une entrée par nuit. Branche `vacances` uniquement ; `main` et le site en ligne
 **Tester sur le téléphone** : ouvrir l'appli en ligne une fois, attendre quelques secondes (ou fermer et rouvrir pour prendre la nouvelle version du cache), puis passer en mode avion et rouvrir l'appli : le logo doit s'afficher sur l'accueil et dans le bouton en haut à gauche de la carte, chaque boucle doit se choisir et « Voir le parcours » démarrer (fond de carte vide, c'est normal sans réseau).
 
 **Nuit suivante (Nuit 7)** : bilan pour Yannick en tête de ce journal, sans nouveau changement de code.
+
+## Nuit 7 — vendredi 25 décembre 2026 (≈ 01 h 50, heure de Paris)
+
+**Rattrapage** : rien d'incomplet d'après les entrées des nuits 1 à 6.
+
+**Fait : bilan pour Yannick en tête de ce journal** (travail de chaque nuit, test sur le téléphone, vérifications de terrain, questions en attente classées par importance). **Aucun changement de code** : relecture des changements de la semaine (`git diff main..vacances`) sans bug évident trouvé (plus aucune référence à l'ancien bouton `preview`, `seamGap` bien défini).
+
+**Tests relancés** : `node --check` sur tous les JS de l'appli et des outils ; empreinte, identifiant et nombre de points des 7 fichiers `data/parcours*.json` conformes à `CIRCUITS` ; les 7 circuits se chargent dans Chrome 390×844 (clé dans `bear-circuit-v1` puis rechargement), `#try-demo` affiche le bandeau « DÉMONSTRATION · ×10 · GPS INACTIF » sur chacun, aucune erreur JS ; `node outils/verif-hors-ligne.js` : TOUT OK (7 boucles et pages annexes hors ligne).
+
+**Reste** : rien pour les sessions de nuit, le planning est terminé. Tout le reste est entre tes mains (questions ci-dessus). `sw.js` inchangé (aucun fichier en cache modifié).
+
+**Tester sur le téléphone** : voir « Comment tester sur le téléphone » dans le bilan en haut de ce journal.
